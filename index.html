@@ -1,1 +1,3909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FE TRI Appeal Decision Matrix — CB9Z6SD5</title>
 
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --ink: #172033;
+      --muted: #5b6475;
+      --border: #d8dde6;
+      --good: #0f7b4c;
+      --bad: #a73333;
+      --warn: #9b6a00;
+      --blue: #245aa8;
+      --soft-good: #e8f5ef;
+      --soft-bad: #fbeaea;
+      --soft-warn: #fff6dd;
+      --soft-blue: #eef4ff;
+      --shadow: 0 8px 24px rgba(20, 30, 50, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.45;
+    }
+
+    header {
+      background: linear-gradient(135deg, #102542, #244a7f);
+      color: #fff;
+      padding: 34px 22px;
+    }
+
+    header .wrap,
+    main {
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 2.6vw, 2.55rem);
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+    }
+
+    h3 {
+      margin: 20px 0 10px;
+      font-size: 1.05rem;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    .subtitle {
+      max-width: 1100px;
+      opacity: 0.94;
+      font-size: 1rem;
+    }
+
+    main {
+      padding: 22px;
+    }
+
+    .notice {
+      background: #fff;
+      border-left: 6px solid var(--blue);
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .notice strong {
+      color: var(--blue);
+    }
+
+    .notice.warn {
+      border-left-color: var(--warn);
+      background: var(--soft-warn);
+    }
+
+    .notice.good {
+      border-left-color: var(--good);
+      background: var(--soft-good);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .span-12 { grid-column: span 12; }
+    .span-8 { grid-column: span 8; }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+    .span-3 { grid-column: span 3; }
+
+    @media (max-width: 1050px) {
+      .span-8,
+      .span-6,
+      .span-4,
+      .span-3 {
+        grid-column: span 12;
+      }
+    }
+
+    .metric {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 132px;
+    }
+
+    .metric .label {
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: bold;
+    }
+
+    .metric .value {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .metric.good .value { color: var(--good); }
+    .metric.bad .value { color: var(--bad); }
+    .metric.warn .value { color: var(--warn); }
+    .metric.blue .value { color: var(--blue); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .pill.good {
+      color: var(--good);
+      background: var(--soft-good);
+      border-color: #b7e2cc;
+    }
+
+    .pill.bad {
+      color: var(--bad);
+      background: var(--soft-bad);
+      border-color: #ecc2c2;
+    }
+
+    .pill.warn {
+      color: var(--warn);
+      background: var(--soft-warn);
+      border-color: #ead28a;
+    }
+
+    .pill.blue {
+      color: var(--blue);
+      background: var(--soft-blue);
+      border-color: #c7d8f5;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: end;
+    }
+
+    label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    select,
+    input[type="search"] {
+      width: 100%;
+      min-height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .control-block {
+      min-width: 220px;
+      flex: 1;
+    }
+
+    button {
+      border: 0;
+      background: var(--blue);
+      color: #fff;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    button.secondary {
+      background: #e9edf5;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    button.good {
+      background: var(--good);
+    }
+
+    button.bad {
+      background: var(--bad);
+    }
+
+    button.warn {
+      background: var(--warn);
+    }
+
+    button:hover {
+      filter: brightness(0.96);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1850px;
+    }
+
+    th,
+    td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #f0f3f8;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.035em;
+      color: #39465c;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tr.overturn-row {
+      background: linear-gradient(90deg, rgba(15, 123, 76, 0.06), transparent 35%);
+    }
+
+    tr.uphold-row {
+      background: linear-gradient(90deg, rgba(167, 51, 51, 0.06), transparent 35%);
+    }
+
+    tr.gateway-row {
+      background: linear-gradient(90deg, rgba(155, 106, 0, 0.06), transparent 35%);
+    }
+
+    .row-id {
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .source-ref {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 7px;
+      background: #eef2f8;
+      border: 1px solid #d9e1ef;
+      margin: 0 4px 4px 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #33415a;
+    }
+
+    .small {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .score-cell {
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .score-cell.good {
+      color: var(--good);
+    }
+
+    .score-cell.bad {
+      color: var(--bad);
+    }
+
+    .score-cell.warn {
+      color: var(--warn);
+    }
+
+    .slider-wrap {
+      min-width: 160px;
+    }
+
+    input[type="range"] {
+      width: 130px;
+      vertical-align: middle;
+    }
+
+    .range-value {
+      font-weight: 800;
+      display: inline-block;
+      min-width: 42px;
+      text-align: right;
+    }
+
+    .method-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .method-list li {
+      margin: 0 0 8px;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      background: #fff;
+      margin-bottom: 10px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .source-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    .source-card a {
+      color: var(--blue);
+      word-break: break-word;
+    }
+
+    .bar {
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #e8edf5;
+      display: flex;
+      margin-top: 8px;
+    }
+
+    .bar .good-part {
+      background: var(--good);
+      height: 100%;
+    }
+
+    .bar .bad-part {
+      background: var(--bad);
+      height: 100%;
+    }
+
+    .outcome-box {
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .outcome-box.good {
+      background: var(--soft-good);
+      border-color: #b7e2cc;
+    }
+
+    .outcome-box.bad {
+      background: var(--soft-bad);
+      border-color: #ecc2c2;
+    }
+
+    .outcome-box.warn {
+      background: var(--soft-warn);
+      border-color: #ead28a;
+    }
+
+    .textarea-output {
+      width: 100%;
+      min-height: 180px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.85rem;
+      display: none;
+      margin-top: 12px;
+    }
+
+    .footer-note {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 20px;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <h1>FE TRI Rejection Appeal Decision Matrix — CB9Z6SD5</h1>
+    <p class="subtitle">
+      Interactive argument matrix for assessing whether an FE Targeted Retention Incentive rejection should be overturned where earlier 14–19 UTC/school teaching was treated as the start of an FE teaching career.
+    </p>
+  </div>
+</header>
+
+<main>
+  <section class="notice good">
+    <p>
+      <strong>Default assumption used in this version:</strong> the Buckinghamshire College Group contract start date of 4 January 2022 has been supplied and accepted as genuine, and the employer has confirmed the previous UTC work-history context. Because those facts are treated as supplied, the relevant confidence coefficients are already set higher. If a reviewer does not accept those confirmations, they should decrease the confidence sliders on the affected rows, especially O6, O7, O15, O16, O17, O19, O20 and O25.
+    </p>
+  </section>
+
+  <section class="notice warn">
+    <p>
+      <strong>Navigation note:</strong> the argument matrix is deliberately wide. Reviewers may need to scroll left and right within the table to see all columns, including the weighting justification, confidence justification and reviewer notes.
+    </p>
+  </section>
+
+  <section class="notice">
+    <p>
+      <strong>How to use this tool:</strong> the weights and confidence coefficients below are pre-set to a reasoned, balanced view based on the official guidance and the facts supplied. Reviewers can adjust the sliders if they think a point is more or less important, or if the evidence is stronger or weaker than assumed. The totals and recommended outcome update automatically.
+    </p>
+    <p>
+      <strong>Direction:</strong> green rows support overturning the rejection and approving the claim. Red rows support maintaining the rejection. Amber gateway rows are alternative current-eligibility risks and are not counted unless gateway risks are enabled.
+    </p>
+  </section>
+
+  <section class="grid">
+    <div class="card span-3 metric good">
+      <div class="label">Overturn / approve score</div>
+      <div class="value" id="approveScore">0.00</div>
+      <div class="small">Total weighted force of arguments supporting overturning the rejection.</div>
+    </div>
+
+    <div class="card span-3 metric bad">
+      <div class="label">Uphold rejection score</div>
+      <div class="value" id="rejectScore">0.00</div>
+      <div class="small">Total weighted force of arguments supporting the original rejection.</div>
+    </div>
+
+    <div class="card span-3 metric blue">
+      <div class="label">Net score</div>
+      <div class="value" id="netScore">0.00</div>
+      <div class="small">Approval score minus rejection score.</div>
+    </div>
+
+    <div class="card span-3 metric warn">
+      <div class="label">Net index</div>
+      <div class="value" id="netIndex">0%</div>
+      <div class="small">Normalised percentage showing overall direction of the evidence.</div>
+    </div>
+
+    <div class="card span-12">
+      <h2>Live outcome</h2>
+      <div id="outcomeBox" class="outcome-box">
+        Outcome will calculate after the page loads.
+      </div>
+      <div class="bar" aria-hidden="true">
+        <div id="approveBar" class="good-part" style="width:50%"></div>
+        <div id="rejectBar" class="bad-part" style="width:50%"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card span-8">
+      <h2>Methodology and scoring logic</h2>
+      <ul class="method-list">
+        <li><strong>Weight, 0 to 10:</strong> importance of the point to the decision. Mandatory eligibility wording, official provider classification and directly verified facts receive higher weights.</li>
+        <li><strong>Confidence coefficient, 0.00 to 1.00:</strong> reliability and applicability of the point. Official GOV.UK wording and official institution classifications are high. Contextual or inferential points are lower.</li>
+        <li><strong>Effective score:</strong> weight × confidence. Green rows add to the overturn score. Red rows add to the uphold-rejection score. Amber gateway rows are excluded unless enabled.</li>
+        <li><strong>Verified-facts default:</strong> this version assumes the BCG contract and employer confirmation of UTC work-history context have been supplied. If not, lower the relevant confidence coefficients rather than raising them.</li>
+        <li><strong>Fairness note:</strong> the strongest rejection argument is the phrase “any post-16 education provider”. Many other rejection points support that one argument. The rest of the FE guidance, especially “post-16 only education (FE) provider”, “eligible FE providers”, and the 50% tests, pulls the other way.</li>
+        <li><strong>Important limitation:</strong> this is not an official DfE formula. It is a transparent structured reasoning tool for comparing arguments.</li>
+      </ul>
+    </div>
+
+    <div class="card span-4">
+      <h2>Scenario presets</h2>
+      <p class="small">Use these to test how the result changes under different review approaches.</p>
+      <div class="controls">
+        <button type="button" onclick="applyPreset('default')">Reset verified-facts defaults</button>
+        <button type="button" class="warn" onclick="applyPreset('notVerified')">Assume key confirmations not accepted</button>
+        <button type="button" class="bad" onclick="applyPreset('dfeStrict')">DfE strict interpretation</button>
+        <button type="button" class="secondary" onclick="toggleGatewayRisks()">Toggle gateway risks</button>
+      </div>
+      <p class="small" id="gatewayStatus" style="margin-top:10px;">Gateway risks currently excluded.</p>
+    </div>
+  </section>
+
+  <section class="card span-12">
+    <h2>Filters and downloads</h2>
+    <div class="controls">
+      <div class="control-block">
+        <label for="sideFilter">Show rows</label>
+        <select id="sideFilter" onchange="renderRows()">
+          <option value="all">All rows</option>
+          <option value="overturn">Only overturn / approve arguments</option>
+          <option value="uphold">Only uphold rejection arguments</option>
+          <option value="gateway">Only gateway risks</option>
+        </select>
+      </div>
+
+      <div class="control-block">
+        <label for="categoryFilter">Category</label>
+        <select id="categoryFilter" onchange="renderRows()">
+          <option value="all">All categories</option>
+        </select>
+      </div>
+
+      <div class="control-block">
+        <label for="searchBox">Search</label>
+        <input id="searchBox" type="search" placeholder="Search point, evidence, source, response..." oninput="renderRows()" />
+      </div>
+
+      <button type="button" class="good" onclick="downloadCompactCSV()">Download compact spreadsheet CSV</button>
+      <button type="button" class="secondary" onclick="downloadCompactTXT()">Download compact text file</button>
+      <button type="button" class="secondary" onclick="exportJSON()">Show full JSON</button>
+      <button type="button" class="secondary" onclick="exportFullCSV()">Show full CSV</button>
+    </div>
+
+    <p class="small" style="margin-top:10px;">
+      The compact downloads contain only these columns: ID, Category, Weight, Confidence and Effective score. This allows a reviewer to adjust the sliders, download their final weighting set, and return it.
+    </p>
+
+    <textarea id="exportOutput" class="textarea-output" readonly></textarea>
+  </section>
+
+  <section class="card span-12">
+    <h2>Argument matrix</h2>
+    <div class="table-wrap">
+      <table id="matrixTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Side</th>
+            <th>Category</th>
+            <th>Point</th>
+            <th>Evidence / factual basis</th>
+            <th>Sources</th>
+            <th>Weight</th>
+            <th>Why this weight?</th>
+            <th>Confidence</th>
+            <th>Why this coefficient?</th>
+            <th>Effective score</th>
+            <th>Counter-response / reviewer note</th>
+          </tr>
+        </thead>
+        <tbody id="matrixBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card span-6">
+      <h2>Decision outcomes considered</h2>
+
+      <details open>
+        <summary>Outcome A — overturn rejection and approve</summary>
+        <p>
+          This is the default recommended outcome under the verified-facts assumption. It follows if the first qualifying FE-provider role was Buckinghamshire College Group from 4 January 2022 and the earlier UTC roles were 14–19 secondary/academy contexts with limited post-16 teaching.
+        </p>
+      </details>
+
+      <details>
+        <summary>Outcome B — reopen and correct the verification record</summary>
+        <p>
+          This is appropriate if DfE accepts the original rejection may have been based on incomplete provider context, but wants the employer verification record explicitly corrected before approval.
+        </p>
+      </details>
+
+      <details>
+        <summary>Outcome C — uphold using the broad “any post-16 education provider” interpretation</summary>
+        <p>
+          This is the strongest rejection route. It treats a UTC with sixth-form provision as a post-16 education provider in the broad functional/funding sense, and treats A2 Physics/BTEC Science teaching in 2019/20 as FE-teacher responsibilities. The matrix treats this as arguable but strained, because it does not make the UTC post-16-only or an eligible FE provider.
+        </p>
+      </details>
+
+      <details>
+        <summary>Outcome D — uphold only if there is other current ineligibility</summary>
+        <p>
+          DfE could reject for unrelated current eligibility defects, such as direct employment, contract type, timetabled-hours threshold, 50% eligible FE-course test, 50% 16-to-19 learner/programme test, qualification requirement, disciplinary/performance restrictions, or expectation to continue employment.
+        </p>
+      </details>
+
+      <details>
+        <summary>Outcome E — escalate for policy clarification</summary>
+        <p>
+          Because the guidance uses both “post-16 only education (FE) provider” and “any post-16 education provider”, a reviewer could escalate the interpretation point instead of relying only on first-line verification.
+        </p>
+      </details>
+    </div>
+
+    <div class="card span-6">
+      <h2>Critical verification checklist</h2>
+      <ul class="method-list">
+        <li><strong>BCG contract:</strong> confirmed start date of 4 January 2022.</li>
+        <li><strong>BCG provider status:</strong> eligible FE provider / UKPRN 10000473.</li>
+        <li><strong>UTC Oxfordshire status:</strong> 14–19 secondary/academy/UTC with sixth form, not post-16-only.</li>
+        <li><strong>Aylesbury/Bucks UTC status:</strong> 14–19 secondary/academy/UTC with sixth form, not post-16-only.</li>
+        <li><strong>Historic timetable:</strong> UTC Oxfordshire mainly GCSE/KS4, with 2 hours A2 Physics and 2 hours BTEC Science.</li>
+        <li><strong>Historic Aylesbury/Bucks timetable:</strong> GCSE Physics to 14–15-year-olds plus 2 hours BTEC construction maths, no A-level teaching.</li>
+        <li><strong>Original verification:</strong> identify whether previous provider/institution context was omitted.</li>
+        <li><strong>Current eligibility:</strong> direct employment, maths/eligible courses, 50% FE-course test, 50% 16-to-19 test, contract type, qualification requirement and HR restrictions.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card span-12">
+    <h2>Source register embedded in this tool</h2>
+    <div id="sourceList"></div>
+  </section>
+
+  <p class="footer-note">
+    Prepared as an analytical tool for appeal reasoning. It does not replace DfE decision-making, internal scheme rules, employer verification, or legal advice.
+  </p>
+</main>
+
+<script>
+const sources = [
+  {
+    id: "S1",
+    name: "GOV.UK FE TRI guidance",
+    url: "https://www.gov.uk/guidance/targeted-retention-incentive-payments-for-fe-teachers",
+    note: "Core FE TRI wording: first five years of FE career, current eligibility criteria, 50% tests, verification, eligible FE providers, eligible FE courses, and exclusion wording."
+  },
+  {
+    id: "S2",
+    name: "GOV.UK school TRI guidance",
+    url: "https://www.gov.uk/guidance/targeted-retention-incentive-payments-for-school-teachers",
+    note: "Separate school-teacher scheme: applies to eligible chemistry, computing, mathematics and physics teachers in eligible state-funded secondary schools; includes 16-to-19-only academy/school cross-reference."
+  },
+  {
+    id: "S3",
+    name: "DfE 16 to 19 funding: how it works",
+    url: "https://www.gov.uk/guidance/16-to-19-funding-how-it-works",
+    note: "Broad post-16 funding context: DfE funds sixth-form colleges, FE colleges, sixth forms in schools, and sixth forms in academies to provide study programmes and T Levels."
+  },
+  {
+    id: "S4",
+    name: "DfE 16 to 19 revenue funding allocation guide 2026 to 2027",
+    url: "https://www.gov.uk/government/publications/16-to-19-funding-allocation-statement-guides/16-to-19-revenue-funding-allocation-guide-2026-to-2027",
+    note: "16-to-19 funding context for FE institutions, school and academy sixth forms, and special post-16 institutions; includes UTCs within academy references unless stated otherwise."
+  },
+  {
+    id: "S5",
+    name: "DfE school and academy sixth-form ACT guide 2026 to 2027",
+    url: "https://www.gov.uk/government/publications/16-to-19-funding-allocation-calculation-toolkit-guides/16-to-19-school-and-academy-sixth-form-allocation-calculation-toolkit-2026-to-2027",
+    note: "Confirms references to schools and academies include university technical colleges in the school/academy sixth-form funding context."
+  },
+  {
+    id: "S6",
+    name: "DfE free schools and UTCs: successful applications",
+    url: "https://www.gov.uk/government/publications/free-schools-and-utcs-successful-applications",
+    note: "DfE general description that UTCs and studio schools are mainly for students aged 14 to 19."
+  },
+  {
+    id: "S7",
+    name: "GIAS — UTC Oxfordshire",
+    url: "https://get-information-schools.service.gov.uk/Establishments/Establishment/Details/141111",
+    note: "Official school record: UTC Oxfordshire, URN 141111, UKPRN 10053987, age range 14 to 19, secondary phase / UTC."
+  },
+  {
+    id: "S8",
+    name: "Oxfordshire County Council — UTC Oxfordshire",
+    url: "https://www.oxfordshire.gov.uk/schools/list/4008",
+    note: "Council school details: University technical college; education phase secondary; school type secondary with sixth form; age range 14 to 19."
+  },
+  {
+    id: "S9",
+    name: "Ofsted — UTC Oxfordshire",
+    url: "https://reports.ofsted.gov.uk/provider/23/141111",
+    note: "Ofsted provider page / reports: UTC Oxfordshire as academy/school with age range 14 to 19 and sixth-form provision."
+  },
+  {
+    id: "S10",
+    name: "GIAS — Aylesbury UTC",
+    url: "https://get-information-schools.service.gov.uk/Establishments/Establishment/Details/139434",
+    note: "Official school record: Aylesbury UTC, URN 139434, UKPRN 10041653, age range 14 to 19, secondary phase, school type University Technical College."
+  },
+  {
+    id: "S11",
+    name: "Buckinghamshire Council — Aylesbury UTC admissions",
+    url: "https://www.buckinghamshire.gov.uk/schools-and-learning/schools-index/school-admissions/apply-for-a-university-technical-college-place/aylesbury-university-technical-college/",
+    note: "Council admissions page: Aylesbury UTC offers opportunities for students aged 14 to 19."
+  },
+  {
+    id: "S12",
+    name: "Ofsted — Aylesbury UTC",
+    url: "https://reports.ofsted.gov.uk/provider/23/139434",
+    note: "Ofsted provider page: Aylesbury UTC is an academy with age range 14 to 19 and sixth-form provision."
+  },
+  {
+    id: "S13",
+    name: "DfE FE TRI final data 2024 to 2025",
+    url: "https://www.gov.uk/government/publications/targeted-retention-incentive-for-fe-teachers/targeted-retention-incentive-for-fe-teachers-final-data-for-academic-year-2024-to-2025",
+    note: "DfE policy overview and final data: approved FE TRI provider types include 16-to-19-only schools/academies, general FE colleges, and sixth-form colleges."
+  },
+  {
+    id: "S14",
+    name: "Eligible FE providers spreadsheet",
+    url: "https://assets.publishing.service.gov.uk/media/699ec3ce6457311dafbbcc5d/Eligible_further_education_providers_and_payment_values.xlsx",
+    note: "Spreadsheet linked from FE TRI guidance. Rows relying on absence/presence should be checked directly against the downloaded file."
+  },
+  {
+    id: "S15",
+    name: "School TRI eligible/non-eligible school CSV",
+    url: "https://assets.publishing.service.gov.uk/media/69a190637c38c872a3cd4792/List_of_eligible_and_non-eligible_schools_for_targeted_retention_incentive_payment.csv",
+    note: "CSV linked from school TRI guidance. Rows relying on exact UTC payment values should be checked directly against the downloaded file."
+  },
+  {
+    id: "S16",
+    name: "GIAS — Buckinghamshire College Group",
+    url: "https://get-information-schools.service.gov.uk/Establishments/Establishment/Details/130607",
+    note: "Official provider record indexed as Buckinghamshire College Group, UKPRN 10000473, Further education / General Further Education College."
+  }
+];
+
+const rows = [
+  {
+    id: "O1",
+    side: "overturn",
+    category: "Core eligibility wording",
+    point: "The main first-five-years test is tied to the first role with FE teacher responsibilities at a post-16 only education (FE) provider.",
+    evidence: "The FE TRI guidance says a claimant must have started the first role with FE teacher responsibilities at a post-16 only education (FE) provider during or after 2021 to 2022.",
+    sources: ["S1"],
+    weight: 10.0,
+    coeff: 0.98,
+    weightWhy: "This is the central eligibility wording and directly addresses the reason for rejection.",
+    coeffWhy: "Official current GOV.UK wording; directly applicable.",
+    note: "This is the applicant's strongest point. It makes provider classification central, not just course content."
+  },
+  {
+    id: "O2",
+    side: "overturn",
+    category: "Core eligibility wording",
+    point: "The 'Who is eligible' section repeats the same first-role requirement, strengthening the argument that the career-start test is specific, not casual.",
+    evidence: "The FE guidance lists as a requirement: started first role with FE teacher responsibilities at a post-16 only education (FE) provider during or after 2021 to 2022.",
+    sources: ["S1"],
+    weight: 9.5,
+    coeff: 0.98,
+    weightWhy: "Repeated eligibility wording carries strong interpretive force.",
+    coeffWhy: "Official current GOV.UK wording; no factual uncertainty.",
+    note: "DfE would need to explain why this specific wording does not control the career-start assessment."
+  },
+  {
+    id: "O3",
+    side: "overturn",
+    category: "Provider classification",
+    point: "Eligible FE providers are defined as statutory FE providers and 16-to-19-only academies/schools; 14–19 UTCs do not naturally fit that category.",
+    evidence: "The FE guidance lists eligible FE providers as statutory FE providers including FE colleges, sixth-form colleges and designated institutions, plus 16-to-19-only academies and schools.",
+    sources: ["S1"],
+    weight: 10.0,
+    coeff: 0.97,
+    weightWhy: "Provider eligibility is a mandatory structural part of the scheme.",
+    coeffWhy: "Official current GOV.UK wording, highly reliable.",
+    note: "This is why a secondary UTC with a sixth form should not automatically be treated as an FE provider."
+  },
+  {
+    id: "O4",
+    side: "overturn",
+    category: "Provider classification",
+    point: "UTC Oxfordshire is officially a 14–19 secondary/academy/UTC, not post-16-only.",
+    evidence: "Official school/council/Ofsted sources identify UTC Oxfordshire as a UTC/secondary setting with age range 14 to 19 and sixth-form provision.",
+    sources: ["S7", "S8", "S9"],
+    weight: 9.6,
+    coeff: 0.97,
+    weightWhy: "Directly contradicts any claim that UTC Oxfordshire was post-16-only.",
+    coeffWhy: "Multiple official records support the same fact.",
+    note: "DfE can still argue it had post-16 provision, but not that it was post-16-only."
+  },
+  {
+    id: "O5",
+    side: "overturn",
+    category: "Provider classification",
+    point: "Aylesbury UTC / Bucks UTC is officially a 14–19 secondary/academy/UTC, not post-16-only.",
+    evidence: "Official school/council/Ofsted sources identify Aylesbury UTC as a UTC/academy with age range 14 to 19 and sixth-form provision.",
+    sources: ["S10", "S11", "S12"],
+    weight: 9.4,
+    coeff: 0.97,
+    weightWhy: "Directly contradicts any claim that the second UTC was post-16-only.",
+    coeffWhy: "Multiple official records support the same fact.",
+    note: "This makes the Aylesbury/Bucks UTC period weak as a disqualifying FE-career start."
+  },
+  {
+    id: "O6",
+    side: "overturn",
+    category: "Provider list evidence",
+    point: "Buckinghamshire College Group is the provider that clearly fits the eligible FE-provider category.",
+    evidence: "BCG is identified as the applicant's first FE provider role, with UKPRN 10000473, and the contract start date is treated in this matrix as supplied and genuine.",
+    sources: ["S14", "S16"],
+    weight: 9.0,
+    coeff: 0.95,
+    weightWhy: "This identifies the first clearly qualifying FE-provider role if the contract and provider listing are accepted.",
+    coeffWhy: "Default assumes the contract and provider evidence have been supplied. Decrease if the contract or provider-list evidence is not accepted.",
+    note: "This supports 4 January 2022 as the first eligible FE-provider role."
+  },
+  {
+    id: "O7",
+    side: "overturn",
+    category: "Provider list evidence",
+    point: "The relevant UTCs are not treated as eligible FE providers in the FE-provider spreadsheet, whereas BCG is.",
+    evidence: "The applicant reports searching the FE-provider spreadsheet for UTC Oxfordshire/Aylesbury/Bucks UTC names, URNs and UKPRNs and finding no listing, while BCG is listed.",
+    sources: ["S14"],
+    weight: 8.3,
+    coeff: 0.86,
+    weightWhy: "Absence from the FE-provider spreadsheet is highly relevant to the provider-classification argument.",
+    coeffWhy: "Default assumes the spreadsheet check has been performed. Decrease if the spreadsheet has not been checked directly.",
+    note: "DfE may say the spreadsheet governs current eligible providers, not historic exclusions. The applicant can answer that the career-start wording still uses the same FE-provider concept."
+  },
+  {
+    id: "O8",
+    side: "overturn",
+    category: "DfE scheme structure",
+    point: "DfE final FE TRI data describes approved FE-provider types as 16-to-19-only schools/academies, general FE colleges, and sixth-form colleges.",
+    evidence: "DfE final data for 2024 to 2025 lists provider types for approved claims as 16-to-19-only schools and academies, general FE colleges, and sixth-form colleges.",
+    sources: ["S13"],
+    weight: 7.8,
+    coeff: 0.90,
+    weightWhy: "This supports the reading that the FE scheme is aimed at colleges and 16-to-19-only institutions, not ordinary 14–19 secondary UTCs.",
+    coeffWhy: "Official DfE data, though from the prior academic year and descriptive rather than a rule.",
+    note: "Useful contextual evidence, not as decisive as the eligibility wording itself."
+  },
+  {
+    id: "O9",
+    side: "overturn",
+    category: "DfE scheme structure",
+    point: "DfE separately describes UTCs as mainly 14–19 institutions, supporting the applicant's school/UTC classification argument.",
+    evidence: "DfE's free schools and UTCs page states that UTCs and studio schools are mainly for students aged 14 to 19.",
+    sources: ["S6"],
+    weight: 6.8,
+    coeff: 0.92,
+    weightWhy: "This confirms that UTCs are not generally 16-to-19-only schools.",
+    coeffWhy: "Official DfE source, but general rather than institution-specific.",
+    note: "This supports the distinction between a UTC and a 16-to-19-only academy/school."
+  },
+  {
+    id: "O10",
+    side: "overturn",
+    category: "Separate school TRI scheme",
+    point: "The separate school TRI scheme treats state-funded secondary schools/academies as a separate category and directs only 16-to-19-only academies/schools toward the FE scheme.",
+    evidence: "The school guidance covers state-funded secondary schools including academies and says a person employed by a 16-to-19-only academy or school should check the FE scheme.",
+    sources: ["S2"],
+    weight: 7.6,
+    coeff: 0.88,
+    weightWhy: "This is strong contextual evidence that DfE distinguishes school/academy roles from FE-provider roles.",
+    coeffWhy: "Official current GOV.UK wording, though it is a separate scheme.",
+    note: "The applicant can argue that a 14–19 UTC sits on the school side unless it is 16-to-19-only."
+  },
+  {
+    id: "O11",
+    side: "overturn",
+    category: "Separate school TRI scheme",
+    point: "The UTCs appearing in the school TRI list supports the conclusion that DfE treated them in the school/secondary scheme context.",
+    evidence: "The applicant states Aylesbury UTC appears with a payment value and UTC Oxfordshire appears with £0 in the school TRI CSV.",
+    sources: ["S15"],
+    weight: 6.2,
+    coeff: 0.80,
+    weightWhy: "Helpful scheme-context evidence, but not decisive because school-list inclusion does not legally exclude all post-16 characteristics.",
+    coeffWhy: "Default assumes the CSV entries have been checked. Decrease if the exact entries have not been verified.",
+    note: "DfE may answer that school-list inclusion is not determinative for the FE historic exclusion."
+  },
+  {
+    id: "O12",
+    side: "overturn",
+    category: "Course type versus provider",
+    point: "Course type alone should not override provider classification.",
+    evidence: "The FE guidance structures eligibility around direct employment by an eligible FE provider and a first role at a post-16-only education (FE) provider.",
+    sources: ["S1"],
+    weight: 8.8,
+    coeff: 0.88,
+    weightWhy: "This directly responds to the likely rejection logic of 'A-level/BTEC equals FE career'.",
+    coeffWhy: "Strong inference from the official structure; not an express sentence saying course type can never count.",
+    note: "The guidance is not naturally triggered by any isolated post-16 lesson in a secondary UTC."
+  },
+  {
+    id: "O13",
+    side: "overturn",
+    category: "50% substantive-role criteria",
+    point: "The 50% eligible FE-course test supports a substantive-role interpretation.",
+    evidence: "Current applicants must spend at least half of timetabled hours teaching eligible FE courses at level 3 or below.",
+    sources: ["S1"],
+    weight: 8.0,
+    coeff: 0.82,
+    weightWhy: "The 50% test makes it harder to treat a small historic fragment as the start of an FE teaching career.",
+    coeffWhy: "The rule expressly applies to current eligibility, so the historic application is inferential but still contextually important.",
+    note: "DfE can argue this test is current-only; the applicant can argue 'responsibilities of an FE teacher' should be read consistently."
+  },
+  {
+    id: "O14",
+    side: "overturn",
+    category: "50% substantive-role criteria",
+    point: "The separate 50% 16-to-19 learner test supports a substantive FE/post-16 role interpretation.",
+    evidence: "Current applicants must spend at least half of timetabled hours teaching students on 16-to-19 study programmes, T Levels, or 16-to-19 apprenticeships.",
+    sources: ["S1"],
+    weight: 7.8,
+    coeff: 0.82,
+    weightWhy: "It shows the scheme is not aimed at incidental post-16 content in a mainly pre-16 setting.",
+    coeffWhy: "Strong contextual point, but still not an explicit historic threshold.",
+    note: "This is particularly useful against the 4-hours-per-week UTC Oxfordshire argument."
+  },
+  {
+    id: "O15",
+    side: "overturn",
+    category: "Historic timetable facts",
+    point: "UTC Oxfordshire role was mainly GCSE/KS4 teaching, with only 4 hours per week of A2 Physics/BTEC Science.",
+    evidence: "The verified default position is that the applicant was on an NQT 60% timetable in a 14–19 secondary UTC/school, teaching GCSE Physics to Years 10 and 11 plus 2 hours A2 Physics and 2 hours BTEC Science.",
+    sources: ["S7", "S8", "S9"],
+    weight: 8.8,
+    coeff: 0.92,
+    weightWhy: "Very important to whether the earlier role genuinely carried FE-teacher responsibilities.",
+    coeffWhy: "Default assumes employer/work-history confirmation has been supplied. Decrease if the timetable split is not independently accepted.",
+    note: "This is not saying the A2/BTEC teaching never happened. It says the confirmed context was a mainly school/GCSE 14–19 UTC role."
+  },
+  {
+    id: "O16",
+    side: "overturn",
+    category: "Historic timetable facts",
+    point: "Aylesbury/Bucks UTC role appears even weaker as an FE-career start because there was no A-level teaching and only 2 hours BTEC construction maths.",
+    evidence: "The verified default position is that GCSE Physics was taught to 14- and 15-year-old pupils only, with 2 hours per week BTEC construction maths and no A-level teaching.",
+    sources: ["S10", "S11", "S12"],
+    weight: 8.1,
+    coeff: 0.92,
+    weightWhy: "This substantially reduces the second UTC's relevance as a historic FE role.",
+    coeffWhy: "Default assumes employer/work-history confirmation has been supplied. Decrease if the timetable content is not accepted.",
+    note: "DfE could still ask whether the BTEC construction maths was post-16 and whether it involved FE-style delivery, but this is much weaker than the UTC Oxfordshire A2 Physics point."
+  },
+  {
+    id: "O17",
+    side: "overturn",
+    category: "Historic timetable facts",
+    point: "GCSE Physics to pupils aged 14, 15 and 16 is ordinary school/KS4 provision in context.",
+    evidence: "The verified default position is that the GCSE Physics was taught in Year 10/Year 11 or to 14- and 15-year-old pupils within secondary UTC settings.",
+    sources: ["S7", "S8", "S10", "S12"],
+    weight: 7.4,
+    coeff: 0.90,
+    weightWhy: "This helps separate school teaching from FE teaching.",
+    coeffWhy: "Default assumes the age groups and timetable context have been confirmed. Decrease if class age groups are not accepted.",
+    note: "DfE may cite GCSE Physics as an eligible FE course, but the applicant can respond that context and learner cohort matter."
+  },
+  {
+    id: "O18",
+    side: "overturn",
+    category: "Verification process",
+    point: "The original employer verification may have been materially incomplete if it omitted provider/institution context.",
+    evidence: "The FE guidance says claims are verified by the employer and DfE, and eligibility is assessed when the employer reviews the claim.",
+    sources: ["S1"],
+    weight: 7.5,
+    coeff: 0.78,
+    weightWhy: "A defective verification could directly explain the wrong rejection reason.",
+    coeffWhy: "Process rule is official; the original verification text would still need to be seen to assess the exact error.",
+    note: "This supports reopening or correcting the decision record if the original employer verification lacked provider context."
+  },
+  {
+    id: "O19",
+    side: "overturn",
+    category: "Verification process",
+    point: "Employer confirmation of previous 14–19 UTC/school providers materially changes the factual basis for rejection.",
+    evidence: "This version assumes the employer has confirmed where the previous employment took place and the relevant UTC/school context.",
+    sources: ["S1"],
+    weight: 8.2,
+    coeff: 0.92,
+    weightWhy: "Employer clarification is central because employer verification is part of the scheme process.",
+    coeffWhy: "Default assumes employer confirmation has been supplied. Decrease if DfE has not received or accepted it.",
+    note: "The key issue is not whether the applicant previously taught at all; it is whether that previous teaching was an FE-teacher role at a post-16-only/eligible FE provider."
+  },
+  {
+    id: "O20",
+    side: "overturn",
+    category: "BCG start date",
+    point: "BCG start date of 4 January 2022 falls inside the 2021 to 2022 academic year.",
+    evidence: "The default position is that the BCG contract showing a start date of 4 January 2022 has been supplied and accepted. FE guidance says the academic year runs from 1 September to 31 August.",
+    sources: ["S1", "S16"],
+    weight: 9.4,
+    coeff: 0.96,
+    weightWhy: "If this is the first qualifying FE-provider role, it resolves the career-start test.",
+    coeffWhy: "Default assumes the contract is genuine and supplied. Decrease if the contract date is disputed or not accepted.",
+    note: "4 January 2022 is within the 2021 to 2022 academic year."
+  },
+  {
+    id: "O21",
+    side: "overturn",
+    category: "Purpose and consistency",
+    point: "Treating any sixth-form lesson in a 14–19 school as the start of an FE career would collapse the distinction between secondary schools with sixth forms and eligible FE providers.",
+    evidence: "The guidance separately identifies eligible FE providers and the school scheme separately covers secondary schools/academies.",
+    sources: ["S1", "S2"],
+    weight: 8.2,
+    coeff: 0.82,
+    weightWhy: "This is a strong policy-coherence point and addresses the practical consequence of an over-broad reading.",
+    coeffWhy: "It is an interpretive argument rather than an explicit rule, but it follows from the structure of the schemes.",
+    note: "This is the 'over-breadth' point: the DfE reading risks treating any secondary teacher with a small sixth-form timetable as having begun an FE teaching career."
+  },
+  {
+    id: "O22",
+    side: "overturn",
+    category: "Purpose and consistency",
+    point: "The phrase 'responsibilities of an FE teacher' should be read with the scheme's provider and 50% requirements, not in isolation.",
+    evidence: "The scheme combines role responsibilities, direct employment by eligible provider, first role at post-16-only FE provider, and 50% teaching requirements.",
+    sources: ["S1"],
+    weight: 7.8,
+    coeff: 0.82,
+    weightWhy: "This is central to interpreting the ambiguous historic exclusion fairly.",
+    coeffWhy: "Strong textual integration, but not expressly stated as an interpretive rule.",
+    note: "This is one of the best answers to the 'any post-16 education provider' wording."
+  },
+  {
+    id: "O23",
+    side: "overturn",
+    category: "Administrative fairness",
+    point: "A rejection based on broad CV wording rather than verified provider classification is unsafe.",
+    evidence: "The applicant says earlier CV wording was broad and should not be reclassified as FE-provider employment without checking institution type, ages taught and timetable split.",
+    sources: ["S1"],
+    weight: 6.8,
+    coeff: 0.74,
+    weightWhy: "Administrative fairness matters, especially where the rejection reason is fact-sensitive.",
+    coeffWhy: "Default assumes corrected employer/provider context is now available, but the original CV/application wording should still be considered.",
+    note: "This helps explain why the original decision may have been made, while still allowing the final decision to be corrected."
+  },
+  {
+    id: "O24",
+    side: "overturn",
+    category: "Burden of reasoning",
+    point: "If DfE maintains the rejection, it should explain why 'post-16 only education (FE) provider' does not control the career-start test.",
+    evidence: "The applicant has identified a specific tension between the first-role wording and the historic exclusion wording.",
+    sources: ["S1", "S3", "S4"],
+    weight: 7.4,
+    coeff: 0.82,
+    weightWhy: "A reasoned administrative decision should address the actual dispute.",
+    coeffWhy: "Strong procedural logic, though not a separate eligibility rule.",
+    note: "A proper rejection could not simply say 'UTC = FE provider'. It would need to rely on the broader 'any post-16 education provider' wording and explain why that overrides or qualifies the post-16-only wording."
+  },
+  {
+    id: "O25",
+    side: "overturn",
+    category: "Current eligibility",
+    point: "Applicant states current substantive criteria are met: direct employment by BCG, teaching Mathematics, timetabled teaching requirement, and qualification requirement.",
+    evidence: "Applicant asserts current eligibility; BCG appears to be an FE provider.",
+    sources: ["S1", "S16"],
+    weight: 7.0,
+    coeff: 0.78,
+    weightWhy: "Current eligibility must be met for approval, but the current dispute is mainly career-start.",
+    coeffWhy: "Default assumes the main current facts have been supplied. Decrease if current timetable, contract or qualification evidence is not accepted.",
+    note: "If current eligibility is disputed, the decision may still be refused on a separate ground."
+  },
+  {
+    id: "O26",
+    side: "overturn",
+    category: "Interpretation balance",
+    point: "The rejection-side case mostly depends on one broad phrase, while the rest of the FE guidance pulls toward a narrower provider-based reading.",
+    evidence: "The strongest rejection point is 'any post-16 education provider'. The narrower wording elsewhere says 'post-16 only education (FE) provider', 'eligible FE provider', and '16-to-19-only academies and schools'.",
+    sources: ["S1"],
+    weight: 8.0,
+    coeff: 0.84,
+    weightWhy: "This captures the overall interpretive balance of the guidance.",
+    coeffWhy: "It is a reasoned interpretive assessment rather than a single express rule.",
+    note: "This should be phrased fairly: the broad exclusion is real and should not be ignored, but it should not be allowed to erase the more specific provider wording."
+  },
+  {
+    id: "O27",
+    side: "overturn",
+    category: "Interpretation balance",
+    point: "Official secondary/UTC classification should not be overridden merely because a provider delivers some sixth-form education.",
+    evidence: "The UTCs are officially 14–19 secondary/academy/UTC settings with sixth-form provision, not post-16-only providers.",
+    sources: ["S7", "S8", "S9", "S10", "S11", "S12"],
+    weight: 8.4,
+    coeff: 0.90,
+    weightWhy: "This responds directly to the broad funding-context argument.",
+    coeffWhy: "Official classification evidence is strong; the remaining debate is how the FE TRI wording applies to that classification.",
+    note: "A UTC can have a post-16 function without being a post-16-only FE provider."
+  },
+  {
+    id: "O28",
+    side: "overturn",
+    category: "Interpretation balance",
+    point: "A properly reasoned rejection cannot honestly state that the UTCs were post-16-only or eligible FE providers.",
+    evidence: "Official records classify the UTCs as 14–19 secondary/academy/UTC settings.",
+    sources: ["S7", "S8", "S9", "S10", "S11", "S12"],
+    weight: 8.0,
+    coeff: 0.90,
+    weightWhy: "This narrows what DfE can fairly argue if maintaining rejection.",
+    coeffWhy: "Based on official classification evidence.",
+    note: "The only sustainable rejection route is narrower: 'not post-16-only, but still a post-16 education provider in a broad functional sense'. That route is arguable but much weaker."
+  },
+
+  {
+    id: "R1",
+    side: "uphold",
+    category: "Broad exclusion wording",
+    point: "The historic exclusion says 'any post-16 education provider', not 'eligible FE provider' or 'post-16-only FE provider'.",
+    evidence: "The FE guidance says a person is not eligible if they started a role with FE teacher responsibilities in England at any post-16 education provider during or before 2020 to 2021.",
+    sources: ["S1"],
+    weight: 10.0,
+    coeff: 0.96,
+    weightWhy: "This is the strongest textual argument available to DfE.",
+    coeffWhy: "Official current GOV.UK wording; directly relevant.",
+    note: "This is the hinge of any decision to uphold rejection. Most other rejection points support this one argument."
+  },
+  {
+    id: "R2",
+    side: "uphold",
+    category: "Broad post-16 provider concept",
+    point: "A school/academy sixth form can be a provider of 16-to-19 education in the broader DfE funding sense.",
+    evidence: "DfE 16-to-19 funding guidance says it funds sixth forms in schools and academies to provide study programmes and T Levels.",
+    sources: ["S3"],
+    weight: 6.6,
+    coeff: 0.88,
+    weightWhy: "This supports a broad reading of 'post-16 education provider', but only contextually.",
+    coeffWhy: "Official DfE funding guidance, but it is not FE TRI eligibility wording and does not establish post-16-only FE-provider status.",
+    note: "This point should be used carefully. It does not say UTCs are FE providers; it only supports the narrower claim that a sixth-form UTC may have a post-16 function."
+  },
+  {
+    id: "R3",
+    side: "uphold",
+    category: "Broad post-16 provider concept",
+    point: "DfE 16-to-19 funding allocation guidance includes UTCs within academies unless otherwise stated.",
+    evidence: "DfE allocation guides say references to academies/schools include university technical colleges in the 16-to-19 funding context.",
+    sources: ["S4", "S5"],
+    weight: 6.2,
+    coeff: 0.86,
+    weightWhy: "This supports a limited functional/funding argument, not a provider-classification argument.",
+    coeffWhy: "Official DfE funding guidance, but not specific to FE TRI eligibility.",
+    note: "More accurate wording: this makes it harder to say a UTC has no post-16 function at all. It does not prove that a 14–19 UTC is post-16-only or an eligible FE provider."
+  },
+  {
+    id: "R4",
+    side: "uphold",
+    category: "Actual post-16 provision",
+    point: "UTC Oxfordshire had sixth-form provision, so it was not purely pre-16.",
+    evidence: "Official records show UTC Oxfordshire as a 14–19 institution with sixth-form provision.",
+    sources: ["S7", "S8", "S9"],
+    weight: 6.8,
+    coeff: 0.92,
+    weightWhy: "This provides a factual hook for the broad DfE argument.",
+    coeffWhy: "Official records are reliable.",
+    note: "Applicant response: the issue is not whether there was any sixth form; it is whether the role was at a post-16-only/eligible FE provider."
+  },
+  {
+    id: "R5",
+    side: "uphold",
+    category: "Actual post-16 teaching",
+    point: "Applicant taught A2 Physics and BTEC Science at UTC Oxfordshire in 2019/20.",
+    evidence: "The verified default position accepts that the applicant taught 2 hours A2 Physics and 2 hours of the physics element of BTEC Science per week.",
+    sources: ["S1", "S7", "S8"],
+    weight: 7.4,
+    coeff: 0.92,
+    weightWhy: "This is the strongest factual hook for saying FE-type responsibilities began before the cut-off.",
+    coeffWhy: "Default assumes this teaching history is confirmed. The issue is the legal significance, not whether the 4 hours happened.",
+    note: "Applicant response: 4 hours inside a mainly GCSE 14–19 school role should not define the start of an FE teaching career."
+  },
+  {
+    id: "R6",
+    side: "uphold",
+    category: "Eligible course hook",
+    point: "A/AS Physics is listed as an eligible FE course, and BTEC Science may be a level 3 or below funded qualification depending on approval.",
+    evidence: "The FE guidance lists A or AS level Physics as an eligible FE course; it also includes qualifications approved for funding at level 3 or below in relevant areas.",
+    sources: ["S1"],
+    weight: 6.8,
+    coeff: 0.78,
+    weightWhy: "Course eligibility strengthens DfE's argument that the content was FE/post-16 in nature.",
+    coeffWhy: "A-level Physics is clear; the exact BTEC qualification would need checking.",
+    note: "Applicant response: eligible course content does not override non-eligible provider classification."
+  },
+  {
+    id: "R7",
+    side: "uphold",
+    category: "Historic threshold gap",
+    point: "The historic exclusion does not expressly require that the earlier role met the same 50% timetable thresholds.",
+    evidence: "The 50% rules are listed under current eligibility; the historic exclusion simply refers to a role with FE-teacher responsibilities at any post-16 education provider.",
+    sources: ["S1"],
+    weight: 8.3,
+    coeff: 0.86,
+    weightWhy: "This is a significant answer to the applicant's 50% argument.",
+    coeffWhy: "Strong textual point, but the applicant can still argue consistency of meaning.",
+    note: "DfE would likely rely heavily on this if maintaining the rejection. The applicant's answer is that 'responsibilities of an FE teacher' should not be read in isolation from the provider and 50% structure."
+  },
+  {
+    id: "R8",
+    side: "uphold",
+    category: "Mixed-role interpretation",
+    point: "A role can include FE-teacher responsibilities even if it also includes school/GCSE responsibilities.",
+    evidence: "The exclusion says 'started a role with the responsibilities of an FE teacher', not 'a role exclusively or mainly consisting of FE teaching'.",
+    sources: ["S1"],
+    weight: 6.5,
+    coeff: 0.74,
+    weightWhy: "This is a plausible interpretive argument for mixed timetables.",
+    coeffWhy: "Textual inference; not expressly confirmed by guidance.",
+    note: "Applicant response: taking this too far risks treating any secondary teacher with one sixth-form class as an FE-career starter."
+  },
+  {
+    id: "R9",
+    side: "uphold",
+    category: "Minimum hours analogy",
+    point: "The 4 hours per week of UTC Oxfordshire post-16 teaching exceeds the current scheme's more-than-2.5-hours teaching threshold.",
+    evidence: "FE guidance requires current applicants to be timetabled to teach more than 2.5 hours per week; applicant had 4 hours of A2/BTEC at UTC Oxfordshire.",
+    sources: ["S1"],
+    weight: 4.2,
+    coeff: 0.64,
+    weightWhy: "This gives DfE a numerical analogy, but it is not a direct historic rule.",
+    coeffWhy: "Current threshold is official, but applying it to historic career-start analysis is inferential and weak.",
+    note: "Applicant response: the 2.5-hour threshold is only one current criterion; the 50% and provider criteria remain unmet historically."
+  },
+  {
+    id: "R10",
+    side: "uphold",
+    category: "Timetabled hours wording",
+    point: "The guidance says timetabled teaching hours refer to independent teaching lessons to classes of students of all ages.",
+    evidence: "This wording could be used to resist a simple age-based argument that GCSE or younger learners never count.",
+    sources: ["S1"],
+    weight: 4.5,
+    coeff: 0.66,
+    weightWhy: "This is a minor DfE support point, not the main argument.",
+    coeffWhy: "Official wording, but aimed at current timetabled-hours calculation.",
+    note: "Applicant response: the same section also requires 50% of timetabled hours with 16-to-19 programmes/T Levels/apprentices."
+  },
+  {
+    id: "R11",
+    side: "uphold",
+    category: "GCSE eligible-course hook",
+    point: "GCSE Physics is listed as an eligible FE course, which DfE might use to argue that GCSE teaching is not automatically irrelevant.",
+    evidence: "The FE guidance lists GCSE Physics under eligible FE courses.",
+    sources: ["S1"],
+    weight: 3.4,
+    coeff: 0.56,
+    weightWhy: "Potentially relevant but weak because the applicant's GCSE teaching was in KS4 school provision.",
+    coeffWhy: "Course listing is official, but context makes this point weak.",
+    note: "Applicant response: GCSE Physics taught to Year 10/11 pupils in a secondary UTC is school provision, not FE-career start."
+  },
+  {
+    id: "R12",
+    side: "uphold",
+    category: "Spreadsheet not decisive",
+    point: "The eligible FE-provider spreadsheet may govern current provider/payment eligibility, not historic career-start exclusions.",
+    evidence: "The historic exclusion uses broader wording: any post-16 education provider.",
+    sources: ["S1", "S14"],
+    weight: 6.7,
+    coeff: 0.80,
+    weightWhy: "This directly counters the applicant's spreadsheet absence point.",
+    coeffWhy: "Plausible textual distinction, but not expressly stated in the guidance.",
+    note: "Applicant response: the first-role wording and eligible-provider structure still use the FE-provider concept."
+  },
+  {
+    id: "R13",
+    side: "uphold",
+    category: "School list not decisive",
+    point: "Appearing in the school TRI list does not prove the UTC cannot be a post-16 education provider for historic exclusion purposes.",
+    evidence: "School and FE TRI schemes can overlap in some circumstances; school guidance says a person eligible for both FE and school TRI can claim only one in the same academic year.",
+    sources: ["S2", "S15"],
+    weight: 5.0,
+    coeff: 0.70,
+    weightWhy: "A reasonable answer to the applicant's separate-list argument, but not decisive.",
+    coeffWhy: "Official overlap wording, but it does not answer the career-start test directly.",
+    note: "Applicant response: overlap does not transform a 14–19 UTC into a 16-to-19-only FE provider."
+  },
+  {
+    id: "R14",
+    side: "uphold",
+    category: "Employer verification",
+    point: "The original employer verification apparently supported the conclusion that the applicant started FE teaching before 2021/22.",
+    evidence: "The rejection appears to have followed employer verification or employer-supplied information.",
+    sources: ["S1"],
+    weight: 4.6,
+    coeff: 0.38,
+    weightWhy: "Employer verification matters procedurally, but the original verification may now have been corrected.",
+    coeffWhy: "Lower because the default assumption is that further employer confirmation has been supplied and the original verification may have lacked provider context.",
+    note: "This may explain the initial rejection, but it is weak for the final decision if the corrected employer context is now available."
+  },
+  {
+    id: "R15",
+    side: "uphold",
+    category: "Applicant records/CV",
+    point: "Broad CV/application wording may have reasonably led the employer/DfE to treat prior UTC work as FE/post-16 teaching.",
+    evidence: "Applicant acknowledges earlier wording may have been broad and caused confusion.",
+    sources: ["S1"],
+    weight: 4.8,
+    coeff: 0.44,
+    weightWhy: "Relevant to reasonableness of the first-line decision, not necessarily the correct final decision.",
+    coeffWhy: "Lower because corrected and verified provider/timetable context is assumed to be supplied.",
+    note: "Applicant response: appeal corrections should be considered where the original classification was factually wrong."
+  },
+  {
+    id: "R16",
+    side: "uphold",
+    category: "After-the-event correction risk",
+    point: "DfE may be cautious about accepting corrected timetable details submitted after rejection.",
+    evidence: "Applicant has corrected and narrowed previous descriptions of UTC teaching.",
+    sources: ["S1"],
+    weight: 4.2,
+    coeff: 0.30,
+    weightWhy: "Decision-makers may seek independent confirmation for corrected factual assertions.",
+    coeffWhy: "Low because this version assumes the employer/work-history confirmation has been supplied.",
+    note: "This risk increases if the employer does not confirm the corrected facts."
+  },
+  {
+    id: "R17",
+    side: "uphold",
+    category: "Aylesbury/Bucks BTEC issue",
+    point: "The 2 hours BTEC construction maths at Aylesbury/Bucks UTC could still be treated as technical/post-16-style teaching.",
+    evidence: "Applicant had 2 hours per week of BTEC construction maths.",
+    sources: ["S1", "S10", "S11", "S12"],
+    weight: 4.4,
+    coeff: 0.58,
+    weightWhy: "A possible DfE angle, but much weaker than the UTC Oxfordshire A2 Physics point.",
+    coeffWhy: "Course level, learner age and qualification status remain key to this point.",
+    note: "Applicant response: no A-level teaching and only 2 hours inside a 14–19 secondary UTC role."
+  },
+  {
+    id: "R18",
+    side: "uphold",
+    category: "NQT status not decisive",
+    point: "Being an NQT does not necessarily prevent a person from carrying FE-teacher responsibilities if they independently taught post-16 classes.",
+    evidence: "Applicant was an NQT but also taught A2 Physics and BTEC Science.",
+    sources: ["S1"],
+    weight: 3.8,
+    coeff: 0.64,
+    weightWhy: "This rebuts a weak applicant point; NQT status alone is not decisive.",
+    coeffWhy: "General reasoning from role responsibility wording.",
+    note: "Applicant response: NQT status is not relied on alone; the key is provider classification and timetable context."
+  },
+  {
+    id: "R19",
+    side: "uphold",
+    category: "Cut-off date",
+    point: "If the 2019/20 UTC Oxfordshire role counts, it automatically predates the allowed 2021/22 career-start window.",
+    evidence: "The applicant's UTC Oxfordshire role was in 2019/20, before or during the disqualifying period.",
+    sources: ["S1"],
+    weight: 5.8,
+    coeff: 0.94,
+    weightWhy: "This is decisive only if DfE first proves the prior UTC role counts.",
+    coeffWhy: "Dates are clear; legal significance is conditional.",
+    note: "This is not an independent argument. It is the consequence if R1/R5/R7 are accepted."
+  },
+  {
+    id: "R20",
+    side: "uphold",
+    category: "Policy-protection argument",
+    point: "DfE may argue the scheme is for genuinely early-career FE/post-16 teachers and should exclude people with prior post-16 teaching experience.",
+    evidence: "The scheme is expressly limited to the first five years of an FE teaching career.",
+    sources: ["S1"],
+    weight: 4.8,
+    coeff: 0.50,
+    weightWhy: "This is a policy rationale, not a clear textual rule.",
+    coeffWhy: "Speculative without internal DfE policy guidance.",
+    note: "Applicant response: prior school/UTC experience is not the same as prior FE-provider career experience."
+  },
+  {
+    id: "R21",
+    side: "uphold",
+    category: "Ambiguity gives DfE room",
+    point: "The difference between 'post-16 only education (FE) provider' and 'any post-16 education provider' creates ambiguity DfE may resolve using its own scheme interpretation.",
+    evidence: "Both phrases appear in the FE guidance.",
+    sources: ["S1"],
+    weight: 6.8,
+    coeff: 0.72,
+    weightWhy: "This is a realistic administrative argument where wording is not perfectly aligned.",
+    coeffWhy: "Ambiguity exists, but a public decision still needs rational and consistent reasons.",
+    note: "Applicant response: ambiguity should not be used to broaden a disqualifying rule against the clearer published eligibility wording."
+  },
+  {
+    id: "R22",
+    side: "uphold",
+    category: "Ordinary-language argument",
+    point: "In ordinary language, a school with a sixth form may be described as a provider of post-16 education.",
+    evidence: "UTC Oxfordshire and Aylesbury UTC both had sixth-form provision and age ranges extending to 19.",
+    sources: ["S7", "S8", "S10", "S12"],
+    weight: 5.7,
+    coeff: 0.76,
+    weightWhy: "This supports DfE's broadest interpretation.",
+    coeffWhy: "Factually plausible but weaker against the specific FE-provider wording.",
+    note: "Applicant response: the scheme does not merely ask whether the institution delivered any post-16 education."
+  },
+  {
+    id: "R23",
+    side: "uphold",
+    category: "Role responsibilities",
+    point: "Teaching A2 Physics likely involved planning, delivery, assessment and independent teaching responsibilities similar to FE teaching.",
+    evidence: "Applicant taught 2 hours A2 Physics per week.",
+    sources: ["S1"],
+    weight: 5.8,
+    coeff: 0.72,
+    weightWhy: "This goes to the phrase 'responsibilities of an FE teacher'.",
+    coeffWhy: "The teaching function is plausible, but provider/context issues remain unresolved.",
+    note: "Applicant response: similar teaching activities inside a school do not equal an FE teaching career at an eligible FE provider."
+  },
+  {
+    id: "R24",
+    side: "uphold",
+    category: "Internal policy possibility",
+    point: "DfE could rely on unpublished/internal scheme interpretation if it expressly states that previous post-16 teaching in school sixth forms/UTCs counts.",
+    evidence: "No such internal policy is provided in the supplied facts, but it is a possible decision-maker angle.",
+    sources: ["S1"],
+    weight: 7.0,
+    coeff: 0.30,
+    weightWhy: "If such internal policy exists, it could be influential; without it, this point is speculative.",
+    coeffWhy: "Low because the matrix is based on published guidance and verified facts supplied.",
+    note: "If DfE relies on internal policy, the applicant can ask for the relevant published or disclosable reasoning explaining how it reconciles with 'post-16 only education (FE) provider'."
+  },
+  {
+    id: "R25",
+    side: "uphold",
+    category: "Administrative simplicity",
+    point: "DfE may prefer a simple rule that any previous timetabled post-16 teaching starts the FE/post-16 career clock.",
+    evidence: "This would be an administratively simple approach, but it is not expressly stated in the published guidance.",
+    sources: ["S1"],
+    weight: 3.8,
+    coeff: 0.32,
+    weightWhy: "Administrative simplicity is not a strong legal/eligibility point.",
+    coeffWhy: "Speculative and not directly supported by the published wording.",
+    note: "Applicant response: a simple rule should not override specific published eligibility categories."
+  },
+
+  {
+    id: "G1",
+    side: "gateway",
+    gatewaySide: "uphold",
+    category: "Current eligibility gateway risk",
+    point: "DfE could reject if current direct employment by an eligible FE provider is not verified.",
+    evidence: "FE guidance requires direct employment by an eligible FE provider.",
+    sources: ["S1", "S16"],
+    weight: 9.0,
+    coeff: 0.15,
+    weightWhy: "This would be decisive if not met, but no supplied facts suggest failure.",
+    coeffWhy: "Low default because the applicant states direct employment and BCG appears to be an FE provider.",
+    note: "Gateway risk only. Enable gateway risks if current eligibility is being assessed alongside career-start."
+  },
+  {
+    id: "G2",
+    side: "gateway",
+    gatewaySide: "uphold",
+    category: "Current eligibility gateway risk",
+    point: "DfE could reject if the applicant does not currently satisfy the 50% eligible FE-course test.",
+    evidence: "FE guidance requires at least half of timetabled hours teaching eligible FE courses at level 3 or below.",
+    sources: ["S1"],
+    weight: 9.0,
+    coeff: 0.18,
+    weightWhy: "Current 50% FE-course failure would be a direct rejection ground.",
+    coeffWhy: "Low default because the applicant says he currently teaches Mathematics and meets the requirement.",
+    note: "Gateway risk only. Verify current timetable and eligible course codes."
+  },
+  {
+    id: "G3",
+    side: "gateway",
+    gatewaySide: "uphold",
+    category: "Current eligibility gateway risk",
+    point: "DfE could reject if the applicant does not currently satisfy the 50% 16-to-19 learner/programme test.",
+    evidence: "FE guidance requires at least half of timetabled hours teaching students on 16-to-19 study programmes, T Levels or 16-to-19 apprenticeships.",
+    sources: ["S1"],
+    weight: 9.0,
+    coeff: 0.18,
+    weightWhy: "Current failure would be a direct rejection ground.",
+    coeffWhy: "Low default because the applicant says he meets the substantive current criteria.",
+    note: "Gateway risk only. Verify current learner cohorts."
+  },
+  {
+    id: "G4",
+    side: "gateway",
+    gatewaySide: "uphold",
+    category: "Current eligibility gateway risk",
+    point: "DfE could reject if the qualification requirement is not met.",
+    evidence: "FE guidance requires a teaching qualification, current enrolment, or intention to enrol within 12 months in the specified circumstances.",
+    sources: ["S1"],
+    weight: 7.0,
+    coeff: 0.15,
+    weightWhy: "Important but not the issue described in the rejection.",
+    coeffWhy: "Low default because applicant says qualification requirement is met.",
+    note: "Gateway risk only. Verify certificates/enrolment if challenged."
+  },
+  {
+    id: "G5",
+    side: "gateway",
+    gatewaySide: "uphold",
+    category: "Current eligibility gateway risk",
+    point: "DfE could reject if contract type, expectation to continue employment, disciplinary status or performance status fails.",
+    evidence: "FE guidance includes contract, continuation, disciplinary and performance requirements.",
+    sources: ["S1"],
+    weight: 7.0,
+    coeff: 0.15,
+    weightWhy: "These are mandatory criteria but unrelated to the career-start dispute.",
+    coeffWhy: "Low default because no supplied facts indicate failure.",
+    note: "Gateway risk only. Verify HR record."
+  }
+];
+
+let includeGatewayRisks = false;
+
+function escapeHTML(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function sourceBadges(sourceIds) {
+  return sourceIds.map(id => `<span class="source-ref">${escapeHTML(id)}</span>`).join("");
+}
+
+function rowClass(side) {
+  if (side === "overturn") return "overturn-row";
+  if (side === "uphold") return "uphold-row";
+  return "gateway-row";
+}
+
+function sidePill(row) {
+  if (row.side === "overturn") return '<span class="pill good">Overturn / approve</span>';
+  if (row.side === "uphold") return '<span class="pill bad">Uphold rejection</span>';
+  return includeGatewayRisks
+    ? '<span class="pill warn">Gateway risk counted</span>'
+    : '<span class="pill warn">Gateway risk excluded</span>';
+}
+
+function scoreFor(row) {
+  if (row.side === "gateway" && !includeGatewayRisks) return 0;
+  return Number(row.weight) * Number(row.coeff);
+}
+
+function formatNum(value, decimals = 2) {
+  return Number(value).toFixed(decimals);
+}
+
+function populateCategoryFilter() {
+  const select = document.getElementById("categoryFilter");
+  const categories = Array.from(new Set(rows.map(r => r.category))).sort();
+
+  for (const category of categories) {
+    const opt = document.createElement("option");
+    opt.value = category;
+    opt.textContent = category;
+    select.appendChild(opt);
+  }
+}
+
+function renderSources() {
+  const host = document.getElementById("sourceList");
+  host.innerHTML = sources.map(s => `
+    <div class="source-card">
+      <div><span class="source-ref">${escapeHTML(s.id)}</span> <strong>${escapeHTML(s.name)}</strong></div>
+      <div class="small">${escapeHTML(s.note)}</div>
+      <div><a href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(s.url)}</a></div>
+    </div>
+  `).join("");
+}
+
+function renderRows() {
+  const sideFilter = document.getElementById("sideFilter").value;
+  const categoryFilter = document.getElementById("categoryFilter").value;
+  const q = document.getElementById("searchBox").value.trim().toLowerCase();
+
+  const body = document.getElementById("matrixBody");
+  const filtered = rows.filter(row => {
+    if (sideFilter !== "all" && row.side !== sideFilter) return false;
+    if (categoryFilter !== "all" && row.category !== categoryFilter) return false;
+
+    if (q) {
+      const haystack = [
+        row.id,
+        row.side,
+        row.category,
+        row.point,
+        row.evidence,
+        row.weightWhy,
+        row.coeffWhy,
+        row.note,
+        row.sources.join(" ")
+      ].join(" ").toLowerCase();
+
+      if (!haystack.includes(q)) return false;
+    }
+
+    return true;
+  });
+
+  body.innerHTML = filtered.map(row => {
+    const score = scoreFor(row);
+    const scoreClass = row.side === "overturn" ? "good" : row.side === "uphold" ? "bad" : "warn";
+    const displayScore = row.side === "gateway" && !includeGatewayRisks ? "—" : formatNum(score);
+
+    return `
+      <tr class="${rowClass(row.side)}">
+        <td class="row-id">${escapeHTML(row.id)}</td>
+        <td>${sidePill(row)}</td>
+        <td>${escapeHTML(row.category)}</td>
+        <td><strong>${escapeHTML(row.point)}</strong></td>
+        <td>${escapeHTML(row.evidence)}</td>
+        <td>${sourceBadges(row.sources)}</td>
+        <td>
+          <div class="slider-wrap">
+            <input type="range" min="0" max="10" step="0.1" value="${row.weight}" oninput="updateRow('${row.id}', 'weight', this.value)" />
+            <span class="range-value" id="${row.id}-weight-label">${formatNum(row.weight, 1)}</span>
+          </div>
+        </td>
+        <td>${escapeHTML(row.weightWhy)}</td>
+        <td>
+          <div class="slider-wrap">
+            <input type="range" min="0" max="1" step="0.01" value="${row.coeff}" oninput="updateRow('${row.id}', 'coeff', this.value)" />
+            <span class="range-value" id="${row.id}-coeff-label">${formatNum(row.coeff, 2)}</span>
+          </div>
+        </td>
+        <td>${escapeHTML(row.coeffWhy)}</td>
+        <td class="score-cell ${scoreClass}" id="${row.id}-score">${displayScore}</td>
+        <td>${escapeHTML(row.note)}</td>
+      </tr>
+    `;
+  }).join("");
+
+  updateTotals();
+}
+
+function updateRow(id, field, value) {
+  const row = rows.find(r => r.id === id);
+  if (!row) return;
+
+  row[field] = Number(value);
+
+  const weightLabel = document.getElementById(`${id}-weight-label`);
+  const coeffLabel = document.getElementById(`${id}-coeff-label`);
+  const scoreLabel = document.getElementById(`${id}-score`);
+
+  if (weightLabel) weightLabel.textContent = formatNum(row.weight, 1);
+  if (coeffLabel) coeffLabel.textContent = formatNum(row.coeff, 2);
+
+  if (scoreLabel) {
+    scoreLabel.textContent = row.side === "gateway" && !includeGatewayRisks ? "—" : formatNum(scoreFor(row));
+  }
+
+  updateTotals();
+}
+
+function calculateTotals() {
+  let approve = 0;
+  let reject = 0;
+
+  for (const row of rows) {
+    if (row.side === "overturn") approve += scoreFor(row);
+    if (row.side === "uphold") reject += scoreFor(row);
+
+    if (row.side === "gateway" && includeGatewayRisks) {
+      if (row.gatewaySide === "uphold") reject += scoreFor(row);
+      if (row.gatewaySide === "overturn") approve += scoreFor(row);
+    }
+  }
+
+  const net = approve - reject;
+  const total = approve + reject;
+  const index = total === 0 ? 0 : (net / total) * 100;
+
+  return { approve, reject, net, total, index };
+}
+
+function updateTotals() {
+  const t = calculateTotals();
+
+  document.getElementById("approveScore").textContent = formatNum(t.approve);
+  document.getElementById("rejectScore").textContent = formatNum(t.reject);
+  document.getElementById("netScore").textContent = formatNum(t.net);
+  document.getElementById("netIndex").textContent = `${formatNum(t.index, 1)}%`;
+
+  const approvePct = t.total === 0 ? 50 : Math.max(0, Math.min(100, (t.approve / t.total) * 100));
+  const rejectPct = 100 - approvePct;
+
+  document.getElementById("approveBar").style.width = `${approvePct}%`;
+  document.getElementById("rejectBar").style.width = `${rejectPct}%`;
+
+  const box = document.getElementById("outcomeBox");
+  box.classList.remove("good", "bad", "warn");
+
+  let title = "";
+  let text = "";
+
+  if (t.index >= 25) {
+    box.classList.add("good");
+    title = "Recommended outcome: overturn rejection / approve.";
+    text = "On the verified-facts default, the provider-classification evidence, post-16-only wording, eligible-provider structure, 50% context and confirmed BCG start date outweigh the broad DfE rejection argument. The earlier UTC roles should not be treated as the start of the applicant's FE teaching career.";
+  } else if (t.index >= 10) {
+    box.classList.add("good");
+    title = "Recommended outcome: reopen and likely overturn.";
+    text = "The applicant's case is stronger overall, but a reviewer may still wish to document the employer confirmation and current eligibility before final approval.";
+  } else if (t.index > -10) {
+    box.classList.add("warn");
+    title = "Recommended outcome: borderline / escalate for policy clarification.";
+    text = "The matrix is close. A reviewer should escalate the meaning of 'any post-16 education provider' versus 'post-16 only education (FE) provider' before making a final decision.";
+  } else if (t.index > -25) {
+    box.classList.add("bad");
+    title = "Recommended outcome: rejection arguable under strict DfE interpretation.";
+    text = "The broad 'any post-16 education provider' wording is carrying the result. A reviewer should still provide specific reasons addressing official UTC classification, timetable split, provider list status and the 50% criteria.";
+  } else {
+    box.classList.add("bad");
+    title = "Recommended outcome: uphold rejection.";
+    text = "The adjusted weights strongly favour the DfE interpretation that previous UTC sixth-form teaching counted as FE-career-start teaching before the cut-off.";
+  }
+
+  box.innerHTML = `
+    <p><strong>${escapeHTML(title)}</strong></p>
+    <p>${escapeHTML(text)}</p>
+    <p class="small"><strong>Raw totals:</strong> Overturn ${formatNum(t.approve)} | Uphold ${formatNum(t.reject)} | Net ${formatNum(t.net)} | Net index ${formatNum(t.index, 1)}%</p>
+    <p class="small"><strong>Gateway risks:</strong> ${includeGatewayRisks ? "included in uphold-rejection score" : "excluded from core career-start score"}.</p>
+  `;
+}
+
+function applyPreset(name) {
+  for (const row of rows) {
+    const original = originalRows.find(r => r.id === row.id);
+    row.weight = original.weight;
+    row.coeff = original.coeff;
+  }
+
+  if (name === "notVerified") {
+    for (const row of rows) {
+      if (["O6", "O7", "O11", "O15", "O16", "O17", "O19", "O20", "O25"].includes(row.id)) {
+        row.coeff = Math.max(0, row.coeff - 0.25);
+      }
+
+      if (["R14", "R15", "R16"].includes(row.id)) {
+        row.coeff = Math.min(1, row.coeff + 0.25);
+      }
+    }
+  }
+
+  if (name === "dfeStrict") {
+    for (const row of rows) {
+      if (row.side === "uphold") {
+        row.weight = Math.min(10, row.weight + 0.7);
+        row.coeff = Math.min(1, row.coeff + 0.06);
+      }
+
+      if (row.side === "overturn" && [
+        "50% substantive-role criteria",
+        "Purpose and consistency",
+        "Administrative fairness",
+        "Separate school TRI scheme",
+        "Interpretation balance"
+      ].includes(row.category)) {
+        row.coeff = Math.max(0, row.coeff - 0.10);
+      }
+    }
+  }
+
+  renderRows();
+}
+
+function toggleGatewayRisks() {
+  includeGatewayRisks = !includeGatewayRisks;
+  document.getElementById("gatewayStatus").textContent = includeGatewayRisks
+    ? "Gateway risks currently included in uphold-rejection score."
+    : "Gateway risks currently excluded.";
+  renderRows();
+}
+
+function csvEscape(value) {
+  const s = String(value ?? "");
+  if (/[",\n]/.test(s)) return `"${s.replaceAll('"', '""')}"`;
+  return s;
+}
+
+function downloadBlob(filename, content, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+
+  setTimeout(() => {
+    URL.revokeObjectURL(url);
+    document.body.removeChild(a);
+  }, 0);
+}
+
+function compactRows() {
+  return rows.map(r => ({
+    id: r.id,
+    category: r.category,
+    weight: Number(r.weight).toFixed(1),
+    confidence: Number(r.coeff).toFixed(2),
+    effectiveScore: (r.side === "gateway" && !includeGatewayRisks) ? "0.00" : scoreFor(r).toFixed(2)
+  }));
+}
+
+function downloadCompactCSV() {
+  const headers = ["ID", "Category", "Weight", "Confidence", "Effective score"];
+  const lines = [
+    headers.join(","),
+    ...compactRows().map(r => [
+      r.id,
+      r.category,
+      r.weight,
+      r.confidence,
+      r.effectiveScore
+    ].map(csvEscape).join(","))
+  ];
+
+  downloadBlob("CB9Z6SD5_FE_TRI_weightings.csv", lines.join("\n"), "text/csv;charset=utf-8");
+}
+
+function downloadCompactTXT() {
+  const lines = [];
+  lines.push("FE TRI Appeal Decision Matrix — CB9Z6SD5");
+  lines.push("Compact weighting output");
+  lines.push(`Generated: ${new Date().toISOString()}`);
+  lines.push(`Gateway risks: ${includeGatewayRisks ? "included" : "excluded"}`);
+  lines.push("");
+  lines.push("ID\tCategory\tWeight\tConfidence\tEffective score");
+
+  for (const r of compactRows()) {
+    lines.push(`${r.id}\t${r.category}\t${r.weight}\t${r.confidence}\t${r.effectiveScore}`);
+  }
+
+  downloadBlob("CB9Z6SD5_FE_TRI_weightings.txt", lines.join("\n"), "text/plain;charset=utf-8");
+}
+
+function exportJSON() {
+  const output = document.getElementById("exportOutput");
+  const totals = calculateTotals();
+
+  const payload = {
+    caseReference: "CB9Z6SD5",
+    generatedAt: new Date().toISOString(),
+    gatewayRisksIncluded: includeGatewayRisks,
+    totals,
+    rows: rows.map(r => ({
+      id: r.id,
+      side: r.side,
+      category: r.category,
+      point: r.point,
+      weight: r.weight,
+      confidenceCoefficient: r.coeff,
+      effectiveScore: scoreFor(r),
+      note: r.note,
+      sources: r.sources
+    }))
+  };
+
+  output.style.display = "block";
+  output.value = JSON.stringify(payload, null, 2);
+  output.select();
+}
+
+function exportFullCSV() {
+  const output = document.getElementById("exportOutput");
+
+  const headers = [
+    "caseReference",
+    "id",
+    "side",
+    "category",
+    "point",
+    "weight",
+    "confidenceCoefficient",
+    "effectiveScore",
+    "weightWhy",
+    "coefficientWhy",
+    "note",
+    "sources"
+  ];
+
+  const lines = [
+    headers.join(","),
+    ...rows.map(r => [
+      "CB9Z6SD5",
+      r.id,
+      r.side,
+      r.category,
+      r.point,
+      r.weight,
+      r.coeff,
+      scoreFor(r),
+      r.weightWhy,
+      r.coeffWhy,
+      r.note,
+      r.sources.join("|")
+    ].map(csvEscape).join(","))
+  ];
+
+  output.style.display = "block";
+  output.value = lines.join("\n");
+  output.select();
+}
+
+const originalRows = JSON.parse(JSON.stringify(rows));
+
+populateCategoryFilter();
+renderSources();
+renderRows();
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FE TRI Appeal Decision Matrix — CB9Z6SD5</title>
+
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --ink: #172033;
+      --muted: #5b6475;
+      --border: #d8dde6;
+      --good: #0f7b4c;
+      --bad: #a73333;
+      --warn: #9b6a00;
+      --blue: #245aa8;
+      --soft-good: #e8f5ef;
+      --soft-bad: #fbeaea;
+      --soft-warn: #fff6dd;
+      --soft-blue: #eef4ff;
+      --shadow: 0 8px 24px rgba(20, 30, 50, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.45;
+    }
+
+    header {
+      background: linear-gradient(135deg, #102542, #244a7f);
+      color: #fff;
+      padding: 34px 22px;
+    }
+
+    header .wrap,
+    main {
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 2.6vw, 2.55rem);
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+    }
+
+    h3 {
+      margin: 20px 0 10px;
+      font-size: 1.05rem;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    .subtitle {
+      max-width: 1100px;
+      opacity: 0.94;
+      font-size: 1rem;
+    }
+
+    main {
+      padding: 22px;
+    }
+
+    .notice {
+      background: #fff;
+      border-left: 6px solid var(--blue);
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .notice strong {
+      color: var(--blue);
+    }
+
+    .notice.warn {
+      border-left-color: var(--warn);
+      background: var(--soft-warn);
+    }
+
+    .notice.good {
+      border-left-color: var(--good);
+      background: var(--soft-good);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .span-12 { grid-column: span 12; }
+    .span-8 { grid-column: span 8; }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+    .span-3 { grid-column: span 3; }
+
+    @media (max-width: 1050px) {
+      .span-8,
+      .span-6,
+      .span-4,
+      .span-3 {
+        grid-column: span 12;
+      }
+    }
+
+    .metric {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 132px;
+    }
+
+    .metric .label {
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: bold;
+    }
+
+    .metric .value {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .metric.good .value { color: var(--good); }
+    .metric.bad .value { color: var(--bad); }
+    .metric.warn .value { color: var(--warn); }
+    .metric.blue .value { color: var(--blue); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .pill.good {
+      color: var(--good);
+      background: var(--soft-good);
+      border-color: #b7e2cc;
+    }
+
+    .pill.bad {
+      color: var(--bad);
+      background: var(--soft-bad);
+      border-color: #ecc2c2;
+    }
+
+    .pill.warn {
+      color: var(--warn);
+      background: var(--soft-warn);
+      border-color: #ead28a;
+    }
+
+    .pill.blue {
+      color: var(--blue);
+      background: var(--soft-blue);
+      border-color: #c7d8f5;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: end;
+    }
+
+    label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    select,
+    input[type="search"] {
+      width: 100%;
+      min-height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .control-block {
+      min-width: 220px;
+      flex: 1;
+    }
+
+    button {
+      border: 0;
+      background: var(--blue);
+      color: #fff;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    button.secondary {
+      background: #e9edf5;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    button.good {
+      background: var(--good);
+    }
+
+    button.bad {
+      background: var(--bad);
+    }
+
+    button.warn {
+      background: var(--warn);
+    }
+
+    button:hover {
+      filter: brightness(0.96);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1850px;
+    }
+
+    th,
+    td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #f0f3f8;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.035em;
+      color: #39465c;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tr.overturn-row {
+      background: linear-gradient(90deg, rgba(15, 123, 76, 0.06), transparent 35%);
+    }
+
+    tr.uphold-row {
+      background: linear-gradient(90deg, rgba(167, 51, 51, 0.06), transparent 35%);
+    }
+
+    tr.gateway-row {
+      background: linear-gradient(90deg, rgba(155, 106, 0, 0.06), transparent 35%);
+    }
+
+    .row-id {
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .source-ref {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 7px;
+      background: #eef2f8;
+      border: 1px solid #d9e1ef;
+      margin: 0 4px 4px 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #33415a;
+    }
+
+    .small {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .score-cell {
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .score-cell.good {
+      color: var(--good);
+    }
+
+    .score-cell.bad {
+      color: var(--bad);
+    }
+
+    .score-cell.warn {
+      color: var(--warn);
+    }
+
+    .slider-wrap {
+      min-width: 160px;
+    }
+
+    input[type="range"] {
+      width: 130px;
+      vertical-align: middle;
+    }
+
+    .range-value {
+      font-weight: 800;
+      display: inline-block;
+      min-width: 42px;
+      text-align: right;
+    }
+
+    .method-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .method-list li {
+      margin: 0 0 8px;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      background: #fff;
+      margin-bottom: 10px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .source-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    .source-card a {
+      color: var(--blue);
+      word-break: break-word;
+    }
+
+    .bar {
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #e8edf5;
+      display: flex;
+      margin-top: 8px;
+    }
+
+    .bar .good-part {
+      background: var(--good);
+      height: 100%;
+    }
+
+    .bar .bad-part {
+      background: var(--bad);
+      height: 100%;
+    }
+
+    .outcome-box {
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .outcome-box.good {
+      background: var(--soft-good);
+      border-color: #b7e2cc;
+    }
+
+    .outcome-box.bad {
+      background: var(--soft-bad);
+      border-color: #ecc2c2;
+    }
+
+    .outcome-box.warn {
+      background: var(--soft-warn);
+      border-color: #ead28a;
+    }
+
+    .textarea-output {
+      width: 100%;
+      min-height: 180px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.85rem;
+      display: none;
+      margin-top: 12px;
+    }
+
+    .footer-note {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 20px;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <h1>FE TRI Rejection Appeal Decision Matrix — CB9Z6SD5</h1>
+    <p class="subtitle">
+      Interactive argument matrix for assessing whether an FE Targeted Retention Incentive rejection should be overturned where earlier 14–19 UTC/school teaching was treated as the start of an FE teaching career.
+    </p>
+  </div>
+</header>
+
+<main>
+  <section class="notice good">
+    <p>
+      <strong>Default assumption used in this version:</strong> the Buckinghamshire College Group contract start date of 4 January 2022 has been supplied and accepted as genuine, and the employer has confirmed the previous UTC work-history context. Because those facts are treated as supplied, the relevant confidence coefficients are already set higher. If a reviewer does not accept those confirmations, they should decrease the confidence sliders on the affected rows, especially O6, O7, O15, O16, O17, O19, O20 and O25.
+    </p>
+  </section>
+
+  <section class="notice warn">
+    <p>
+      <strong>Navigation note:</strong> the argument matrix is deliberately wide. Reviewers may need to scroll left and right within the table to see all columns, including the weighting justification, confidence justification and reviewer notes.
+    </p>
+  </section>
+
+  <section class="notice">
+    <p>
+      <strong>How to use this tool:</strong> the weights and confidence coefficients below are pre-set to a reasoned, balanced view based on the official guidance and the facts supplied. Reviewers can adjust the sliders if they think a point is more or less important, or if the evidence is stronger or weaker than assumed. The totals and recommended outcome update automatically.
+    </p>
+    <p>
+      <strong>Direction:</strong> green rows support overturning the rejection and approving the claim. Red rows support maintaining the rejection. Amber gateway rows are alternative current-eligibility risks and are not counted unless gateway risks are enabled.
+    </p>
+  </section>
+
+  <section class="grid">
+    <div class="card span-3 metric good">
+      <div class="label">Overturn / approve score</div>
+      <div class="value" id="approveScore">0.00</div>
+      <div class="small">Total weighted force of arguments supporting overturning the rejection.</div>
+    </div>
+
+    <div class="card span-3 metric bad">
+      <div class="label">Uphold rejection score</div>
+      <div class="value" id="rejectScore">0.00</div>
+      <div class="small">Total weighted force of arguments supporting the original rejection.</div>
+    </div>
+
+    <div class="card span-3 metric blue">
+      <div class="label">Net score</div>
+      <div class="value" id="netScore">0.00</div>
+      <div class="small">Approval score minus rejection score.</div>
+    </div>
+
+    <div class="card span-3 metric warn">
+      <div class="label">Net index</div>
+      <div class="value" id="netIndex">0%</div>
+      <div class="small">Normalised percentage showing overall direction of the evidence.</div>
+    </div>
+
+    <div class="card span-12">
+      <h2>Live outcome</h2>
+      <div id="outcomeBox" class="outcome-box">
+        Outcome will calculate after the page loads.
+      </div>
+      <div class="bar" aria-hidden="true">
+        <div id="approveBar" class="good-part" style="width:50%"></div>
+        <div id="rejectBar" class="bad-part" style="width:50%"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card span-8">
+      <h2>Methodology and scoring logic</h2>
+      <ul class="method-list">
+        <li><strong>Weight, 0 to 10:</strong> importance of the point to the decision. Mandatory eligibility wording, official provider classification and directly verified facts receive higher weights.</li>
+        <li><strong>Confidence coefficient, 0.00 to 1.00:</strong> reliability and applicability of the point. Official GOV.UK wording and official institution classifications are high. Contextual or inferential points are lower.</li>
+        <li><strong>Effective score:</strong> weight × confidence. Green rows add to the overturn score. Red rows add to the uphold-rejection score. Amber gateway rows are excluded unless enabled.</li>
+        <li><strong>Verified-facts default:</strong> this version assumes the BCG contract and employer confirmation of UTC work-history context have been supplied. If not, lower the relevant confidence coefficients rather than raising them.</li>
+        <li><strong>Fairness note:</strong> the strongest rejection argument is the phrase “any post-16 education provider”. Many other rejection points support that one argument. The rest of the FE guidance, especially “post-16 only education (FE) provider”, “eligible FE providers”, and the 50% tests, pulls the other way.</li>
+        <li><strong>Important limitation:</strong> this is not an official DfE formula. It is a transparent structured reasoning tool for comparing arguments.</li>
+      </ul>
+    </div>
+
+    <div class="card span-4">
+      <h2>Scenario presets</h2>
+      <p class="small">Use these to test how the result changes under different review approaches.</p>
+      <div class="controls">
+        <button type="button" onclick="applyPreset('default')">Reset verified-facts defaults</button>
+        <button type="button" class="warn" onclick="applyPreset('notVerified')">Assume key confirmations not accepted</button>
+        <button type="button" class="bad" onclick="applyPreset('dfeStrict')">DfE strict interpretation</button>
+        <button type="button" class="secondary" onclick="toggleGatewayRisks()">Toggle gateway risks</button>
+      </div>
+      <p class="small" id="gatewayStatus" style="margin-top:10px;">Gateway risks currently excluded.</p>
+    </div>
+  </section>
+
+  <section class="card span-12">
+    <h2>Filters and downloads</h2>
+    <div class="controls">
+      <div class="control-block">
+        <label for="sideFilter">Show rows</label>
+        <select id="sideFilter" onchange="renderRows()">
+          <option value="all">All rows</option>
+          <option value="overturn">Only overturn / approve arguments</option>
+          <option value="uphold">Only uphold rejection arguments</option>
+          <option value="gateway">Only gateway risks</option>
+        </select>
+      </div>
+
+      <div class="control-block">
+        <label for="categoryFilter">Category</label>
+        <select id="categoryFilter" onchange="renderRows()">
+          <option value="all">All categories</option>
+        </select>
+      </div>
+
+      <div class="control-block">
+        <label for="searchBox">Search</label>
+        <input id="searchBox" type="search" placeholder="Search point, evidence, source, response..." oninput="renderRows()" />
+      </div>
+
+      <button type="button" class="good" onclick="downloadCompactCSV()">Download compact spreadsheet CSV</button>
+      <button type="button" class="secondary" onclick="downloadCompactTXT()">Download compact text file</button>
+      <button type="button" class="secondary" onclick="exportJSON()">Show full JSON</button>
+      <button type="button" class="secondary" onclick="exportFullCSV()">Show full CSV</button>
+    </div>
+
+    <p class="small" style="margin-top:10px;">
+      The compact downloads contain only these columns: ID, Category, Weight, Confidence and Effective score. This allows a reviewer to adjust the sliders, download their final weighting set, and return it.
+    </p>
+
+    <textarea id="exportOutput" class="textarea-output" readonly></textarea>
+  </section>
+
+  <section class="card span-12">
+    <h2>Argument matrix</h2>
+    <div class="table-wrap">
+      <table id="matrixTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Side</th>
+            <th>Category</th>
+            <th>Point</th>
+            <th>Evidence / factual basis</th>
+            <th>Sources</th>
+            <th>Weight</th>
+            <th>Why this weight?</th>
+            <th>Confidence</th>
+            <th>Why this coefficient?</th>
+            <th>Effective score</th>
+            <th>Counter-response / reviewer note</th>
+          </tr>
+        </thead>
+        <tbody id="matrixBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card span-6">
+      <h2>Decision outcomes considered</h2>
+
+      <details open>
+        <summary>Outcome A — overturn rejection and approve</summary>
+        <p>
+          This is the default recommended outcome under the verified-facts assumption. It follows if the first qualifying FE-provider role was Buckinghamshire College Group from 4 January 2022 and the earlier UTC roles were 14–19 secondary/academy contexts with limited post-16 teaching.
+        </p>
+      </details>
+
+      <details>
+        <summary>Outcome B — reopen and correct the verification record</summary>
+        <p>
+          This is appropriate if DfE accepts the original rejection may have been based on incomplete provider context, but wants the employer verification record explicitly corrected before approval.
+        </p>
+      </details>
+
+      <details>
+        <summary>Outcome C — uphold using the broad “any post-16 education provider” interpretation</summary>
+        <p>
+          This is the strongest rejection route. It treats a UTC with sixth-form provision as a post-16 education provider in the broad functional/funding sense, and treats A2 Physics/BTEC Science teaching in 2019/20 as FE-teacher responsibilities. The matrix treats this as arguable but strained, because it does not make the UTC post-16-only or an eligible FE provider.
+        </p>
+      </details>
+
+      <details>
+        <summary>Outcome D — uphold only if there is other current ineligibility</summary>
+        <p>
+          DfE could reject for unrelated current eligibility defects, such as direct employment, contract type, timetabled-hours threshold, 50% eligible FE-course test, 50% 16-to-19 learner/programme test, qualification requirement, disciplinary/performance restrictions, or expectation to continue employment.
+        </p>
+      </details>
+
+      <details>
+        <summary>Outcome E — escalate for policy clarification</summary>
+        <p>
+          Because the guidance uses both “post-16 only education (FE) provider” and “any post-16 education provider”, a reviewer could escalate the interpretation point instead of relying only on first-line verification.
+        </p>
+      </details>
+    </div>
+
+    <div class="card span-6">
+      <h2>Critical verification checklist</h2>
+      <ul class="method-list">
+        <li><strong>BCG contract:</strong> confirmed start date of 4 January 2022.</li>
+        <li><strong>BCG provider status:</strong> eligible FE provider / UKPRN 10000473.</li>
+        <li><strong>UTC Oxfordshire status:</strong> 14–19 secondary/academy/UTC with sixth form, not post-16-only.</li>
+        <li><strong>Aylesbury/Bucks UTC status:</strong> 14–19 secondary/academy/UTC with sixth form, not post-16-only.</li>
+        <li><strong>Historic timetable:</strong> UTC Oxfordshire mainly GCSE/KS4, with 2 hours A2 Physics and 2 hours BTEC Science.</li>
+        <li><strong>Historic Aylesbury/Bucks timetable:</strong> GCSE Physics to 14–15-year-olds plus 2 hours BTEC construction maths, no A-level teaching.</li>
+        <li><strong>Original verification:</strong> identify whether previous provider/institution context was omitted.</li>
+        <li><strong>Current eligibility:</strong> direct employment, maths/eligible courses, 50% FE-course test, 50% 16-to-19 test, contract type, qualification requirement and HR restrictions.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card span-12">
+    <h2>Source register embedded in this tool</h2>
+    <div id="sourceList"></div>
+  </section>
+
+  <p class="footer-note">
+    Prepared as an analytical tool for appeal reasoning. It does not replace DfE decision-making, internal scheme rules, employer verification, or legal advice.
+  </p>
+</main>
+
+<script>
+const sources = [
+  {
+    id: "S1",
+    name: "GOV.UK FE TRI guidance",
+    url: "https://www.gov.uk/guidance/targeted-retention-incentive-payments-for-fe-teachers",
+    note: "Core FE TRI wording: first five years of FE career, current eligibility criteria, 50% tests, verification, eligible FE providers, eligible FE courses, and exclusion wording."
+  },
+  {
+    id: "S2",
+    name: "GOV.UK school TRI guidance",
+    url: "https://www.gov.uk/guidance/targeted-retention-incentive-payments-for-school-teachers",
+    note: "Separate school-teacher scheme: applies to eligible chemistry, computing, mathematics and physics teachers in eligible state-funded secondary schools; includes 16-to-19-only academy/school cross-reference."
+  },
+  {
+    id: "S3",
+    name: "DfE 16 to 19 funding: how it works",
+    url: "https://www.gov.uk/guidance/16-to-19-funding-how-it-works",
+    note: "Broad post-16 funding context: DfE funds sixth-form colleges, FE colleges, sixth forms in schools, and sixth forms in academies to provide study programmes and T Levels."
+  },
+  {
+    id: "S4",
+    name: "DfE 16 to 19 revenue funding allocation guide 2026 to 2027",
+    url: "https://www.gov.uk/government/publications/16-to-19-funding-allocation-statement-guides/16-to-19-revenue-funding-allocation-guide-2026-to-2027",
+    note: "16-to-19 funding context for FE institutions, school and academy sixth forms, and special post-16 institutions; includes UTCs within academy references unless stated otherwise."
+  },
+  {
+    id: "S5",
+    name: "DfE school and academy sixth-form ACT guide 2026 to 2027",
+    url: "https://www.gov.uk/government/publications/16-to-19-funding-allocation-calculation-toolkit-guides/16-to-19-school-and-academy-sixth-form-allocation-calculation-toolkit-2026-to-2027",
+    note: "Confirms references to schools and academies include university technical colleges in the school/academy sixth-form funding context."
+  },
+  {
+    id: "S6",
+    name: "DfE free schools and UTCs: successful applications",
+    url: "https://www.gov.uk/government/publications/free-schools-and-utcs-successful-applications",
+    note: "DfE general description that UTCs and studio schools are mainly for students aged 14 to 19."
+  },
+  {
+    id: "S7",
+    name: "GIAS — UTC Oxfordshire",
+    url: "https://get-information-schools.service.gov.uk/Establishments/Establishment/Details/141111",
+    note: "Official school record: UTC Oxfordshire, URN 141111, UKPRN 10053987, age range 14 to 19, secondary phase / UTC."
+  },
+  {
+    id: "S8",
+    name: "Oxfordshire County Council — UTC Oxfordshire",
+    url: "https://www.oxfordshire.gov.uk/schools/list/4008",
+    note: "Council school details: University technical college; education phase secondary; school type secondary with sixth form; age range 14 to 19."
+  },
+  {
+    id: "S9",
+    name: "Ofsted — UTC Oxfordshire",
+    url: "https://reports.ofsted.gov.uk/provider/23/141111",
+    note: "Ofsted provider page / reports: UTC Oxfordshire as academy/school with age range 14 to 19 and sixth-form provision."
+  },
+  {
+    id: "S10",
+    name: "GIAS — Aylesbury UTC",
+    url: "https://get-information-schools.service.gov.uk/Establishments/Establishment/Details/139434",
+    note: "Official school record: Aylesbury UTC, URN 139434, UKPRN 10041653, age range 14 to 19, secondary phase, school type University Technical College."
+  },
+  {
+    id: "S11",
+    name: "Buckinghamshire Council — Aylesbury UTC admissions",
+    url: "https://www.buckinghamshire.gov.uk/schools-and-learning/schools-index/school-admissions/apply-for-a-university-technical-college-place/aylesbury-university-technical-college/",
+    note: "Council admissions page: Aylesbury UTC offers opportunities for students aged 14 to 19."
+  },
+  {
+    id: "S12",
+    name: "Ofsted — Aylesbury UTC",
+    url: "https://reports.ofsted.gov.uk/provider/23/139434",
+    note: "Ofsted provider page: Aylesbury UTC is an academy with age range 14 to 19 and sixth-form provision."
+  },
+  {
+    id: "S13",
+    name: "DfE FE TRI final data 2024 to 2025",
+    url: "https://www.gov.uk/government/publications/targeted-retention-incentive-for-fe-teachers/targeted-retention-incentive-for-fe-teachers-final-data-for-academic-year-2024-to-2025",
+    note: "DfE policy overview and final data: approved FE TRI provider types include 16-to-19-only schools/academies, general FE colleges, and sixth-form colleges."
+  },
+  {
+    id: "S14",
+    name: "Eligible FE providers spreadsheet",
+    url: "https://assets.publishing.service.gov.uk/media/699ec3ce6457311dafbbcc5d/Eligible_further_education_providers_and_payment_values.xlsx",
+    note: "Spreadsheet linked from FE TRI guidance. Rows relying on absence/presence should be checked directly against the downloaded file."
+  },
+  {
+    id: "S15",
+    name: "School TRI eligible/non-eligible school CSV",
+    url: "https://assets.publishing.service.gov.uk/media/69a190637c38c872a3cd4792/List_of_eligible_and_non-eligible_schools_for_targeted_retention_incentive_payment.csv",
+    note: "CSV linked from school TRI guidance. Rows relying on exact UTC payment values should be checked directly against the downloaded file."
+  },
+  {
+    id: "S16",
+    name: "GIAS — Buckinghamshire College Group",
+    url: "https://get-information-schools.service.gov.uk/Establishments/Establishment/Details/130607",
+    note: "Official provider record indexed as Buckinghamshire College Group, UKPRN 10000473, Further education / General Further Education College."
+  }
+];
+
+const rows = [
+  {
+    id: "O1",
+    side: "overturn",
+    category: "Core eligibility wording",
+    point: "The main first-five-years test is tied to the first role with FE teacher responsibilities at a post-16 only education (FE) provider.",
+    evidence: "The FE TRI guidance says a claimant must have started the first role with FE teacher responsibilities at a post-16 only education (FE) provider during or after 2021 to 2022.",
+    sources: ["S1"],
+    weight: 10.0,
+    coeff: 0.98,
+    weightWhy: "This is the central eligibility wording and directly addresses the reason for rejection.",
+    coeffWhy: "Official current GOV.UK wording; directly applicable.",
+    note: "This is the applicant's strongest point. It makes provider classification central, not just course content."
+  },
+  {
+    id: "O2",
+    side: "overturn",
+    category: "Core eligibility wording",
+    point: "The 'Who is eligible' section repeats the same first-role requirement, strengthening the argument that the career-start test is specific, not casual.",
+    evidence: "The FE guidance lists as a requirement: started first role with FE teacher responsibilities at a post-16 only education (FE) provider during or after 2021 to 2022.",
+    sources: ["S1"],
+    weight: 9.5,
+    coeff: 0.98,
+    weightWhy: "Repeated eligibility wording carries strong interpretive force.",
+    coeffWhy: "Official current GOV.UK wording; no factual uncertainty.",
+    note: "DfE would need to explain why this specific wording does not control the career-start assessment."
+  },
+  {
+    id: "O3",
+    side: "overturn",
+    category: "Provider classification",
+    point: "Eligible FE providers are defined as statutory FE providers and 16-to-19-only academies/schools; 14–19 UTCs do not naturally fit that category.",
+    evidence: "The FE guidance lists eligible FE providers as statutory FE providers including FE colleges, sixth-form colleges and designated institutions, plus 16-to-19-only academies and schools.",
+    sources: ["S1"],
+    weight: 10.0,
+    coeff: 0.97,
+    weightWhy: "Provider eligibility is a mandatory structural part of the scheme.",
+    coeffWhy: "Official current GOV.UK wording, highly reliable.",
+    note: "This is why a secondary UTC with a sixth form should not automatically be treated as an FE provider."
+  },
+  {
+    id: "O4",
+    side: "overturn",
+    category: "Provider classification",
+    point: "UTC Oxfordshire is officially a 14–19 secondary/academy/UTC, not post-16-only.",
+    evidence: "Official school/council/Ofsted sources identify UTC Oxfordshire as a UTC/secondary setting with age range 14 to 19 and sixth-form provision.",
+    sources: ["S7", "S8", "S9"],
+    weight: 9.6,
+    coeff: 0.97,
+    weightWhy: "Directly contradicts any claim that UTC Oxfordshire was post-16-only.",
+    coeffWhy: "Multiple official records support the same fact.",
+    note: "DfE can still argue it had post-16 provision, but not that it was post-16-only."
+  },
+  {
+    id: "O5",
+    side: "overturn",
+    category: "Provider classification",
+    point: "Aylesbury UTC / Bucks UTC is officially a 14–19 secondary/academy/UTC, not post-16-only.",
+    evidence: "Official school/council/Ofsted sources identify Aylesbury UTC as a UTC/academy with age range 14 to 19 and sixth-form provision.",
+    sources: ["S10", "S11", "S12"],
+    weight: 9.4,
+    coeff: 0.97,
+    weightWhy: "Directly contradicts any claim that the second UTC was post-16-only.",
+    coeffWhy: "Multiple official records support the same fact.",
+    note: "This makes the Aylesbury/Bucks UTC period weak as a disqualifying FE-career start."
+  },
+  {
+    id: "O6",
+    side: "overturn",
+    category: "Provider list evidence",
+    point: "Buckinghamshire College Group is the provider that clearly fits the eligible FE-provider category.",
+    evidence: "BCG is identified as the applicant's first FE provider role, with UKPRN 10000473, and the contract start date is treated in this matrix as supplied and genuine.",
+    sources: ["S14", "S16"],
+    weight: 9.0,
+    coeff: 0.95,
+    weightWhy: "This identifies the first clearly qualifying FE-provider role if the contract and provider listing are accepted.",
+    coeffWhy: "Default assumes the contract and provider evidence have been supplied. Decrease if the contract or provider-list evidence is not accepted.",
+    note: "This supports 4 January 2022 as the first eligible FE-provider role."
+  },
+  {
+    id: "O7",
+    side: "overturn",
+    category: "Provider list evidence",
+    point: "The relevant UTCs are not treated as eligible FE providers in the FE-provider spreadsheet, whereas BCG is.",
+    evidence: "The applicant reports searching the FE-provider spreadsheet for UTC Oxfordshire/Aylesbury/Bucks UTC names, URNs and UKPRNs and finding no listing, while BCG is listed.",
+    sources: ["S14"],
+    weight: 8.3,
+    coeff: 0.86,
+    weightWhy: "Absence from the FE-provider spreadsheet is highly relevant to the provider-classification argument.",
+    coeffWhy: "Default assumes the spreadsheet check has been performed. Decrease if the spreadsheet has not been checked directly.",
+    note: "DfE may say the spreadsheet governs current eligible providers, not historic exclusions. The applicant can answer that the career-start wording still uses the same FE-provider concept."
+  },
+  {
+    id: "O8",
+    side: "overturn",
+    category: "DfE scheme structure",
+    point: "DfE final FE TRI data describes approved FE-provider types as 16-to-19-only schools/academies, general FE colleges, and sixth-form colleges.",
+    evidence: "DfE final data for 2024 to 2025 lists provider types for approved claims as 16-to-19-only schools and academies, general FE colleges, and sixth-form colleges.",
+    sources: ["S13"],
+    weight: 7.8,
+    coeff: 0.90,
+    weightWhy: "This supports the reading that the FE scheme is aimed at colleges and 16-to-19-only institutions, not ordinary 14–19 secondary UTCs.",
+    coeffWhy: "Official DfE data, though from the prior academic year and descriptive rather than a rule.",
+    note: "Useful contextual evidence, not as decisive as the eligibility wording itself."
+  },
+  {
+    id: "O9",
+    side: "overturn",
+    category: "DfE scheme structure",
+    point: "DfE separately describes UTCs as mainly 14–19 institutions, supporting the applicant's school/UTC classification argument.",
+    evidence: "DfE's free schools and UTCs page states that UTCs and studio schools are mainly for students aged 14 to 19.",
+    sources: ["S6"],
+    weight: 6.8,
+    coeff: 0.92,
+    weightWhy: "This confirms that UTCs are not generally 16-to-19-only schools.",
+    coeffWhy: "Official DfE source, but general rather than institution-specific.",
+    note: "This supports the distinction between a UTC and a 16-to-19-only academy/school."
+  },
+  {
+    id: "O10",
+    side: "overturn",
+    category: "Separate school TRI scheme",
+    point: "The separate school TRI scheme treats state-funded secondary schools/academies as a separate category and directs only 16-to-19-only academies/schools toward the FE scheme.",
+    evidence: "The school guidance covers state-funded secondary schools including academies and says a person employed by a 16-to-19-only academy or school should check the FE scheme.",
+    sources: ["S2"],
+    weight: 7.6,
+    coeff: 0.88,
+    weightWhy: "This is strong contextual evidence that DfE distinguishes school/academy roles from FE-provider roles.",
+    coeffWhy: "Official current GOV.UK wording, though it is a separate scheme.",
+    note: "The applicant can argue that a 14–19 UTC sits on the school side unless it is 16-to-19-only."
+  },
+  {
+    id: "O11",
+    side: "overturn",
+    category: "Separate school TRI scheme",
+    point: "The UTCs appearing in the school TRI list supports the conclusion that DfE treated them in the school/secondary scheme context.",
+    evidence: "The applicant states Aylesbury UTC appears with a payment value and UTC Oxfordshire appears with £0 in the school TRI CSV.",
+    sources: ["S15"],
+    weight: 6.2,
+    coeff: 0.80,
+    weightWhy: "Helpful scheme-context evidence, but not decisive because school-list inclusion does not legally exclude all post-16 characteristics.",
+    coeffWhy: "Default assumes the CSV entries have been checked. Decrease if the exact entries have not been verified.",
+    note: "DfE may answer that school-list inclusion is not determinative for the FE historic exclusion."
+  },
+  {
+    id: "O12",
+    side: "overturn",
+    category: "Course type versus provider",
+    point: "Course type alone should not override provider classification.",
+    evidence: "The FE guidance structures eligibility around direct employment by an eligible FE provider and a first role at a post-16-only education (FE) provider.",
+    sources: ["S1"],
+    weight: 8.8,
+    coeff: 0.88,
+    weightWhy: "This directly responds to the likely rejection logic of 'A-level/BTEC equals FE career'.",
+    coeffWhy: "Strong inference from the official structure; not an express sentence saying course type can never count.",
+    note: "The guidance is not naturally triggered by any isolated post-16 lesson in a secondary UTC."
+  },
+  {
+    id: "O13",
+    side: "overturn",
+    category: "50% substantive-role criteria",
+    point: "The 50% eligible FE-course test supports a substantive-role interpretation.",
+    evidence: "Current applicants must spend at least half of timetabled hours teaching eligible FE courses at level 3 or below.",
+    sources: ["S1"],
+    weight: 8.0,
+    coeff: 0.82,
+    weightWhy: "The 50% test makes it harder to treat a small historic fragment as the start of an FE teaching career.",
+    coeffWhy: "The rule expressly applies to current eligibility, so the historic application is inferential but still contextually important.",
+    note: "DfE can argue this test is current-only; the applicant can argue 'responsibilities of an FE teacher' should be read consistently."
+  },
+  {
+    id: "O14",
+    side: "overturn",
+    category: "50% substantive-role criteria",
+    point: "The separate 50% 16-to-19 learner test supports a substantive FE/post-16 role interpretation.",
+    evidence: "Current applicants must spend at least half of timetabled hours teaching students on 16-to-19 study programmes, T Levels, or 16-to-19 apprenticeships.",
+    sources: ["S1"],
+    weight: 7.8,
+    coeff: 0.82,
+    weightWhy: "It shows the scheme is not aimed at incidental post-16 content in a mainly pre-16 setting.",
+    coeffWhy: "Strong contextual point, but still not an explicit historic threshold.",
+    note: "This is particularly useful against the 4-hours-per-week UTC Oxfordshire argument."
+  },
+  {
+    id: "O15",
+    side: "overturn",
+    category: "Historic timetable facts",
+    point: "UTC Oxfordshire role was mainly GCSE/KS4 teaching, with only 4 hours per week of A2 Physics/BTEC Science.",
+    evidence: "The verified default position is that the applicant was on an NQT 60% timetable in a 14–19 secondary UTC/school, teaching GCSE Physics to Years 10 and 11 plus 2 hours A2 Physics and 2 hours BTEC Science.",
+    sources: ["S7", "S8", "S9"],
+    weight: 8.8,
+    coeff: 0.92,
+    weightWhy: "Very important to whether the earlier role genuinely carried FE-teacher responsibilities.",
+    coeffWhy: "Default assumes employer/work-history confirmation has been supplied. Decrease if the timetable split is not independently accepted.",
+    note: "This is not saying the A2/BTEC teaching never happened. It says the confirmed context was a mainly school/GCSE 14–19 UTC role."
+  },
+  {
+    id: "O16",
+    side: "overturn",
+    category: "Historic timetable facts",
+    point: "Aylesbury/Bucks UTC role appears even weaker as an FE-career start because there was no A-level teaching and only 2 hours BTEC construction maths.",
+    evidence: "The verified default position is that GCSE Physics was taught to 14- and 15-year-old pupils only, with 2 hours per week BTEC construction maths and no A-level teaching.",
+    sources: ["S10", "S11", "S12"],
+    weight: 8.1,
+    coeff: 0.92,
+    weightWhy: "This substantially reduces the second UTC's relevance as a historic FE role.",
+    coeffWhy: "Default assumes employer/work-history confirmation has been supplied. Decrease if the timetable content is not accepted.",
+    note: "DfE could still ask whether the BTEC construction maths was post-16 and whether it involved FE-style delivery, but this is much weaker than the UTC Oxfordshire A2 Physics point."
+  },
+  {
+    id: "O17",
+    side: "overturn",
+    category: "Historic timetable facts",
+    point: "GCSE Physics to pupils aged 14, 15 and 16 is ordinary school/KS4 provision in context.",
+    evidence: "The verified default position is that the GCSE Physics was taught in Year 10/Year 11 or to 14- and 15-year-old pupils within secondary UTC settings.",
+    sources: ["S7", "S8", "S10", "S12"],
+    weight: 7.4,
+    coeff: 0.90,
+    weightWhy: "This helps separate school teaching from FE teaching.",
+    coeffWhy: "Default assumes the age groups and timetable context have been confirmed. Decrease if class age groups are not accepted.",
+    note: "DfE may cite GCSE Physics as an eligible FE course, but the applicant can respond that context and learner cohort matter."
+  },
+  {
+    id: "O18",
+    side: "overturn",
+    category: "Verification process",
+    point: "The original employer verification may have been materially incomplete if it omitted provider/institution context.",
+    evidence: "The FE guidance says claims are verified by the employer and DfE, and eligibility is assessed when the employer reviews the claim.",
+    sources: ["S1"],
+    weight: 7.5,
+    coeff: 0.78,
+    weightWhy: "A defective verification could directly explain the wrong rejection reason.",
+    coeffWhy: "Process rule is official; the original verification text would still need to be seen to assess the exact error.",
+    note: "This supports reopening or correcting the decision record if the original employer verification lacked provider context."
+  },
+  {
+    id: "O19",
+    side: "overturn",
+    category: "Verification process",
+    point: "Employer confirmation of previous 14–19 UTC/school providers materially changes the factual basis for rejection.",
+    evidence: "This version assumes the employer has confirmed where the previous employment took place and the relevant UTC/school context.",
+    sources: ["S1"],
+    weight: 8.2,
+    coeff: 0.92,
+    weightWhy: "Employer clarification is central because employer verification is part of the scheme process.",
+    coeffWhy: "Default assumes employer confirmation has been supplied. Decrease if DfE has not received or accepted it.",
+    note: "The key issue is not whether the applicant previously taught at all; it is whether that previous teaching was an FE-teacher role at a post-16-only/eligible FE provider."
+  },
+  {
+    id: "O20",
+    side: "overturn",
+    category: "BCG start date",
+    point: "BCG start date of 4 January 2022 falls inside the 2021 to 2022 academic year.",
+    evidence: "The default position is that the BCG contract showing a start date of 4 January 2022 has been supplied and accepted. FE guidance says the academic year runs from 1 September to 31 August.",
+    sources: ["S1", "S16"],
+    weight: 9.4,
+    coeff: 0.96,
+    weightWhy: "If this is the first qualifying FE-provider role, it resolves the career-start test.",
+    coeffWhy: "Default assumes the contract is genuine and supplied. Decrease if the contract date is disputed or not accepted.",
+    note: "4 January 2022 is within the 2021 to 2022 academic year."
+  },
+  {
+    id: "O21",
+    side: "overturn",
+    category: "Purpose and consistency",
+    point: "Treating any sixth-form lesson in a 14–19 school as the start of an FE career would collapse the distinction between secondary schools with sixth forms and eligible FE providers.",
+    evidence: "The guidance separately identifies eligible FE providers and the school scheme separately covers secondary schools/academies.",
+    sources: ["S1", "S2"],
+    weight: 8.2,
+    coeff: 0.82,
+    weightWhy: "This is a strong policy-coherence point and addresses the practical consequence of an over-broad reading.",
+    coeffWhy: "It is an interpretive argument rather than an explicit rule, but it follows from the structure of the schemes.",
+    note: "This is the 'over-breadth' point: the DfE reading risks treating any secondary teacher with a small sixth-form timetable as having begun an FE teaching career."
+  },
+  {
+    id: "O22",
+    side: "overturn",
+    category: "Purpose and consistency",
+    point: "The phrase 'responsibilities of an FE teacher' should be read with the scheme's provider and 50% requirements, not in isolation.",
+    evidence: "The scheme combines role responsibilities, direct employment by eligible provider, first role at post-16-only FE provider, and 50% teaching requirements.",
+    sources: ["S1"],
+    weight: 7.8,
+    coeff: 0.82,
+    weightWhy: "This is central to interpreting the ambiguous historic exclusion fairly.",
+    coeffWhy: "Strong textual integration, but not expressly stated as an interpretive rule.",
+    note: "This is one of the best answers to the 'any post-16 education provider' wording."
+  },
+  {
+    id: "O23",
+    side: "overturn",
+    category: "Administrative fairness",
+    point: "A rejection based on broad CV wording rather than verified provider classification is unsafe.",
+    evidence: "The applicant says earlier CV wording was broad and should not be reclassified as FE-provider employment without checking institution type, ages taught and timetable split.",
+    sources: ["S1"],
+    weight: 6.8,
+    coeff: 0.74,
+    weightWhy: "Administrative fairness matters, especially where the rejection reason is fact-sensitive.",
+    coeffWhy: "Default assumes corrected employer/provider context is now available, but the original CV/application wording should still be considered.",
+    note: "This helps explain why the original decision may have been made, while still allowing the final decision to be corrected."
+  },
+  {
+    id: "O24",
+    side: "overturn",
+    category: "Burden of reasoning",
+    point: "If DfE maintains the rejection, it should explain why 'post-16 only education (FE) provider' does not control the career-start test.",
+    evidence: "The applicant has identified a specific tension between the first-role wording and the historic exclusion wording.",
+    sources: ["S1", "S3", "S4"],
+    weight: 7.4,
+    coeff: 0.82,
+    weightWhy: "A reasoned administrative decision should address the actual dispute.",
+    coeffWhy: "Strong procedural logic, though not a separate eligibility rule.",
+    note: "A proper rejection could not simply say 'UTC = FE provider'. It would need to rely on the broader 'any post-16 education provider' wording and explain why that overrides or qualifies the post-16-only wording."
+  },
+  {
+    id: "O25",
+    side: "overturn",
+    category: "Current eligibility",
+    point: "Applicant states current substantive criteria are met: direct employment by BCG, teaching Mathematics, timetabled teaching requirement, and qualification requirement.",
+    evidence: "Applicant asserts current eligibility; BCG appears to be an FE provider.",
+    sources: ["S1", "S16"],
+    weight: 7.0,
+    coeff: 0.78,
+    weightWhy: "Current eligibility must be met for approval, but the current dispute is mainly career-start.",
+    coeffWhy: "Default assumes the main current facts have been supplied. Decrease if current timetable, contract or qualification evidence is not accepted.",
+    note: "If current eligibility is disputed, the decision may still be refused on a separate ground."
+  },
+  {
+    id: "O26",
+    side: "overturn",
+    category: "Interpretation balance",
+    point: "The rejection-side case mostly depends on one broad phrase, while the rest of the FE guidance pulls toward a narrower provider-based reading.",
+    evidence: "The strongest rejection point is 'any post-16 education provider'. The narrower wording elsewhere says 'post-16 only education (FE) provider', 'eligible FE provider', and '16-to-19-only academies and schools'.",
+    sources: ["S1"],
+    weight: 8.0,
+    coeff: 0.84,
+    weightWhy: "This captures the overall interpretive balance of the guidance.",
+    coeffWhy: "It is a reasoned interpretive assessment rather than a single express rule.",
+    note: "This should be phrased fairly: the broad exclusion is real and should not be ignored, but it should not be allowed to erase the more specific provider wording."
+  },
+  {
+    id: "O27",
+    side: "overturn",
+    category: "Interpretation balance",
+    point: "Official secondary/UTC classification should not be overridden merely because a provider delivers some sixth-form education.",
+    evidence: "The UTCs are officially 14–19 secondary/academy/UTC settings with sixth-form provision, not post-16-only providers.",
+    sources: ["S7", "S8", "S9", "S10", "S11", "S12"],
+    weight: 8.4,
+    coeff: 0.90,
+    weightWhy: "This responds directly to the broad funding-context argument.",
+    coeffWhy: "Official classification evidence is strong; the remaining debate is how the FE TRI wording applies to that classification.",
+    note: "A UTC can have a post-16 function without being a post-16-only FE provider."
+  },
+  {
+    id: "O28",
+    side: "overturn",
+    category: "Interpretation balance",
+    point: "A properly reasoned rejection cannot honestly state that the UTCs were post-16-only or eligible FE providers.",
+    evidence: "Official records classify the UTCs as 14–19 secondary/academy/UTC settings.",
+    sources: ["S7", "S8", "S9", "S10", "S11", "S12"],
+    weight: 8.0,
+    coeff: 0.90,
+    weightWhy: "This narrows what DfE can fairly argue if maintaining rejection.",
+    coeffWhy: "Based on official classification evidence.",
+    note: "The only sustainable rejection route is narrower: 'not post-16-only, but still a post-16 education provider in a broad functional sense'. That route is arguable but much weaker."
+  },
+
+  {
+    id: "R1",
+    side: "uphold",
+    category: "Broad exclusion wording",
+    point: "The historic exclusion says 'any post-16 education provider', not 'eligible FE provider' or 'post-16-only FE provider'.",
+    evidence: "The FE guidance says a person is not eligible if they started a role with FE teacher responsibilities in England at any post-16 education provider during or before 2020 to 2021.",
+    sources: ["S1"],
+    weight: 10.0,
+    coeff: 0.96,
+    weightWhy: "This is the strongest textual argument available to DfE.",
+    coeffWhy: "Official current GOV.UK wording; directly relevant.",
+    note: "This is the hinge of any decision to uphold rejection. Most other rejection points support this one argument."
+  },
+  {
+    id: "R2",
+    side: "uphold",
+    category: "Broad post-16 provider concept",
+    point: "A school/academy sixth form can be a provider of 16-to-19 education in the broader DfE funding sense.",
+    evidence: "DfE 16-to-19 funding guidance says it funds sixth forms in schools and academies to provide study programmes and T Levels.",
+    sources: ["S3"],
+    weight: 6.6,
+    coeff: 0.88,
+    weightWhy: "This supports a broad reading of 'post-16 education provider', but only contextually.",
+    coeffWhy: "Official DfE funding guidance, but it is not FE TRI eligibility wording and does not establish post-16-only FE-provider status.",
+    note: "This point should be used carefully. It does not say UTCs are FE providers; it only supports the narrower claim that a sixth-form UTC may have a post-16 function."
+  },
+  {
+    id: "R3",
+    side: "uphold",
+    category: "Broad post-16 provider concept",
+    point: "DfE 16-to-19 funding allocation guidance includes UTCs within academies unless otherwise stated.",
+    evidence: "DfE allocation guides say references to academies/schools include university technical colleges in the 16-to-19 funding context.",
+    sources: ["S4", "S5"],
+    weight: 6.2,
+    coeff: 0.86,
+    weightWhy: "This supports a limited functional/funding argument, not a provider-classification argument.",
+    coeffWhy: "Official DfE funding guidance, but not specific to FE TRI eligibility.",
+    note: "More accurate wording: this makes it harder to say a UTC has no post-16 function at all. It does not prove that a 14–19 UTC is post-16-only or an eligible FE provider."
+  },
+  {
+    id: "R4",
+    side: "uphold",
+    category: "Actual post-16 provision",
+    point: "UTC Oxfordshire had sixth-form provision, so it was not purely pre-16.",
+    evidence: "Official records show UTC Oxfordshire as a 14–19 institution with sixth-form provision.",
+    sources: ["S7", "S8", "S9"],
+    weight: 6.8,
+    coeff: 0.92,
+    weightWhy: "This provides a factual hook for the broad DfE argument.",
+    coeffWhy: "Official records are reliable.",
+    note: "Applicant response: the issue is not whether there was any sixth form; it is whether the role was at a post-16-only/eligible FE provider."
+  },
+  {
+    id: "R5",
+    side: "uphold",
+    category: "Actual post-16 teaching",
+    point: "Applicant taught A2 Physics and BTEC Science at UTC Oxfordshire in 2019/20.",
+    evidence: "The verified default position accepts that the applicant taught 2 hours A2 Physics and 2 hours of the physics element of BTEC Science per week.",
+    sources: ["S1", "S7", "S8"],
+    weight: 7.4,
+    coeff: 0.92,
+    weightWhy: "This is the strongest factual hook for saying FE-type responsibilities began before the cut-off.",
+    coeffWhy: "Default assumes this teaching history is confirmed. The issue is the legal significance, not whether the 4 hours happened.",
+    note: "Applicant response: 4 hours inside a mainly GCSE 14–19 school role should not define the start of an FE teaching career."
+  },
+  {
+    id: "R6",
+    side: "uphold",
+    category: "Eligible course hook",
+    point: "A/AS Physics is listed as an eligible FE course, and BTEC Science may be a level 3 or below funded qualification depending on approval.",
+    evidence: "The FE guidance lists A or AS level Physics as an eligible FE course; it also includes qualifications approved for funding at level 3 or below in relevant areas.",
+    sources: ["S1"],
+    weight: 6.8,
+    coeff: 0.78,
+    weightWhy: "Course eligibility strengthens DfE's argument that the content was FE/post-16 in nature.",
+    coeffWhy: "A-level Physics is clear; the exact BTEC qualification would need checking.",
+    note: "Applicant response: eligible course content does not override non-eligible provider classification."
+  },
+  {
+    id: "R7",
+    side: "uphold",
+    category: "Historic threshold gap",
+    point: "The historic exclusion does not expressly require that the earlier role met the same 50% timetable thresholds.",
+    evidence: "The 50% rules are listed under current eligibility; the historic exclusion simply refers to a role with FE-teacher responsibilities at any post-16 education provider.",
+    sources: ["S1"],
+    weight: 8.3,
+    coeff: 0.86,
+    weightWhy: "This is a significant answer to the applicant's 50% argument.",
+    coeffWhy: "Strong textual point, but the applicant can still argue consistency of meaning.",
+    note: "DfE would likely rely heavily on this if maintaining the rejection. The applicant's answer is that 'responsibilities of an FE teacher' should not be read in isolation from the provider and 50% structure."
+  },
+  {
+    id: "R8",
+    side: "uphold",
+    category: "Mixed-role interpretation",
+    point: "A role can include FE-teacher responsibilities even if it also includes school/GCSE responsibilities.",
+    evidence: "The exclusion says 'started a role with the responsibilities of an FE teacher', not 'a role exclusively or mainly consisting of FE teaching'.",
+    sources: ["S1"],
+    weight: 6.5,
+    coeff: 0.74,
+    weightWhy: "This is a plausible interpretive argument for mixed timetables.",
+    coeffWhy: "Textual inference; not expressly confirmed by guidance.",
+    note: "Applicant response: taking this too far risks treating any secondary teacher with one sixth-form class as an FE-career starter."
+  },
+  {
+    id: "R9",
+    side: "uphold",
+    category: "Minimum hours analogy",
+    point: "The 4 hours per week of UTC Oxfordshire post-16 teaching exceeds the current scheme's more-than-2.5-hours teaching threshold.",
+    evidence: "FE guidance requires current applicants to be timetabled to teach more than 2.5 hours per week; applicant had 4 hours of A2/BTEC at UTC Oxfordshire.",
+    sources: ["S1"],
+    weight: 4.2,
+    coeff: 0.64,
+    weightWhy: "This gives DfE a numerical analogy, but it is not a direct historic rule.",
+    coeffWhy: "Current threshold is official, but applying it to historic career-start analysis is inferential and weak.",
+    note: "Applicant response: the 2.5-hour threshold is only one current criterion; the 50% and provider criteria remain unmet historically."
+  },
+  {
+    id: "R10",
+    side: "uphold",
+    category: "Timetabled hours wording",
+    point: "The guidance says timetabled teaching hours refer to independent teaching lessons to classes of students of all ages.",
+    evidence: "This wording could be used to resist a simple age-based argument that GCSE or younger learners never count.",
+    sources: ["S1"],
+    weight: 4.5,
+    coeff: 0.66,
+    weightWhy: "This is a minor DfE support point, not the main argument.",
+    coeffWhy: "Official wording, but aimed at current timetabled-hours calculation.",
+    note: "Applicant response: the same section also requires 50% of timetabled hours with 16-to-19 programmes/T Levels/apprentices."
+  },
+  {
+    id: "R11",
+    side: "uphold",
+    category: "GCSE eligible-course hook",
+    point: "GCSE Physics is listed as an eligible FE course, which DfE might use to argue that GCSE teaching is not automatically irrelevant.",
+    evidence: "The FE guidance lists GCSE Physics under eligible FE courses.",
+    sources: ["S1"],
+    weight: 3.4,
+    coeff: 0.56,
+    weightWhy: "Potentially relevant but weak because the applicant's GCSE teaching was in KS4 school provision.",
+    coeffWhy: "Course listing is official, but context makes this point weak.",
+    note: "Applicant response: GCSE Physics taught to Year 10/11 pupils in a secondary UTC is school provision, not FE-career start."
+  },
+  {
+    id: "R12",
+    side: "uphold",
+    category: "Spreadsheet not decisive",
+    point: "The eligible FE-provider spreadsheet may govern current provider/payment eligibility, not historic career-start exclusions.",
+    evidence: "The historic exclusion uses broader wording: any post-16 education provider.",
+    sources: ["S1", "S14"],
+    weight: 6.7,
+    coeff: 0.80,
+    weightWhy: "This directly counters the applicant's spreadsheet absence point.",
+    coeffWhy: "Plausible textual distinction, but not expressly stated in the guidance.",
+    note: "Applicant response: the first-role wording and eligible-provider structure still use the FE-provider concept."
+  },
+  {
+    id: "R13",
+    side: "uphold",
+    category: "School list not decisive",
+    point: "Appearing in the school TRI list does not prove the UTC cannot be a post-16 education provider for historic exclusion purposes.",
+    evidence: "School and FE TRI schemes can overlap in some circumstances; school guidance says a person eligible for both FE and school TRI can claim only one in the same academic year.",
+    sources: ["S2", "S15"],
+    weight: 5.0,
+    coeff: 0.70,
+    weightWhy: "A reasonable answer to the applicant's separate-list argument, but not decisive.",
+    coeffWhy: "Official overlap wording, but it does not answer the career-start test directly.",
+    note: "Applicant response: overlap does not transform a 14–19 UTC into a 16-to-19-only FE provider."
+  },
+  {
+    id: "R14",
+    side: "uphold",
+    category: "Employer verification",
+    point: "The original employer verification apparently supported the conclusion that the applicant started FE teaching before 2021/22.",
+    evidence: "The rejection appears to have followed employer verification or employer-supplied information.",
+    sources: ["S1"],
+    weight: 4.6,
+    coeff: 0.38,
+    weightWhy: "Employer verification matters procedurally, but the original verification may now have been corrected.",
+    coeffWhy: "Lower because the default assumption is that further employer confirmation has been supplied and the original verification may have lacked provider context.",
+    note: "This may explain the initial rejection, but it is weak for the final decision if the corrected employer context is now available."
+  },
+  {
+    id: "R15",
+    side: "uphold",
+    category: "Applicant records/CV",
+    point: "Broad CV/application wording may have reasonably led the employer/DfE to treat prior UTC work as FE/post-16 teaching.",
+    evidence: "Applicant acknowledges earlier wording may have been broad and caused confusion.",
+    sources: ["S1"],
+    weight: 4.8,
+    coeff: 0.44,
+    weightWhy: "Relevant to reasonableness of the first-line decision, not necessarily the correct final decision.",
+    coeffWhy: "Lower because corrected and verified provider/timetable context is assumed to be supplied.",
+    note: "Applicant response: appeal corrections should be considered where the original classification was factually wrong."
+  },
+  {
+    id: "R16",
+    side: "uphold",
+    category: "After-the-event correction risk",
+    point: "DfE may be cautious about accepting corrected timetable details submitted after rejection.",
+    evidence: "Applicant has corrected and narrowed previous descriptions of UTC teaching.",
+    sources: ["S1"],
+    weight: 4.2,
+    coeff: 0.30,
+    weightWhy: "Decision-makers may seek independent confirmation for corrected factual assertions.",
+    coeffWhy: "Low because this version assumes the employer/work-history confirmation has been supplied.",
+    note: "This risk increases if the employer does not confirm the corrected facts."
+  },
+  {
+    id: "R17",
+    side: "uphold",
+    category: "Aylesbury/Bucks BTEC issue",
+    point: "The 2 hours BTEC construction maths at Aylesbury/Bucks UTC could still be treated as technical/post-16-style teaching.",
+    evidence: "Applicant had 2 hours per week of BTEC construction maths.",
+    sources: ["S1", "S10", "S11", "S12"],
+    weight: 4.4,
+    coeff: 0.58,
+    weightWhy: "A possible DfE angle, but much weaker than the UTC Oxfordshire A2 Physics point.",
+    coeffWhy: "Course level, learner age and qualification status remain key to this point.",
+    note: "Applicant response: no A-level teaching and only 2 hours inside a 14–19 secondary UTC role."
+  },
+  {
+    id: "R18",
+    side: "uphold",
+    category: "NQT status not decisive",
+    point: "Being an NQT does not necessarily prevent a person from carrying FE-teacher responsibilities if they independently taught post-16 classes.",
+    evidence: "Applicant was an NQT but also taught A2 Physics and BTEC Science.",
+    sources: ["S1"],
+    weight: 3.8,
+    coeff: 0.64,
+    weightWhy: "This rebuts a weak applicant point; NQT status alone is not decisive.",
+    coeffWhy: "General reasoning from role responsibility wording.",
+    note: "Applicant response: NQT status is not relied on alone; the key is provider classification and timetable context."
+  },
+  {
+    id: "R19",
+    side: "uphold",
+    category: "Cut-off date",
+    point: "If the 2019/20 UTC Oxfordshire role counts, it automatically predates the allowed 2021/22 career-start window.",
+    evidence: "The applicant's UTC Oxfordshire role was in 2019/20, before or during the disqualifying period.",
+    sources: ["S1"],
+    weight: 5.8,
+    coeff: 0.94,
+    weightWhy: "This is decisive only if DfE first proves the prior UTC role counts.",
+    coeffWhy: "Dates are clear; legal significance is conditional.",
+    note: "This is not an independent argument. It is the consequence if R1/R5/R7 are accepted."
+  },
+  {
+    id: "R20",
+    side: "uphold",
+    category: "Policy-protection argument",
+    point: "DfE may argue the scheme is for genuinely early-career FE/post-16 teachers and should exclude people with prior post-16 teaching experience.",
+    evidence: "The scheme is expressly limited to the first five years of an FE teaching career.",
+    sources: ["S1"],
+    weight: 4.8,
+    coeff: 0.50,
+    weightWhy: "This is a policy rationale, not a clear textual rule.",
+    coeffWhy: "Speculative without internal DfE policy guidance.",
+    note: "Applicant response: prior school/UTC experience is not the same as prior FE-provider career experience."
+  },
+  {
+    id: "R21",
+    side: "uphold",
+    category: "Ambiguity gives DfE room",
+    point: "The difference between 'post-16 only education (FE) provider' and 'any post-16 education provider' creates ambiguity DfE may resolve using its own scheme interpretation.",
+    evidence: "Both phrases appear in the FE guidance.",
+    sources: ["S1"],
+    weight: 6.8,
+    coeff: 0.72,
+    weightWhy: "This is a realistic administrative argument where wording is not perfectly aligned.",
+    coeffWhy: "Ambiguity exists, but a public decision still needs rational and consistent reasons.",
+    note: "Applicant response: ambiguity should not be used to broaden a disqualifying rule against the clearer published eligibility wording."
+  },
+  {
+    id: "R22",
+    side: "uphold",
+    category: "Ordinary-language argument",
+    point: "In ordinary language, a school with a sixth form may be described as a provider of post-16 education.",
+    evidence: "UTC Oxfordshire and Aylesbury UTC both had sixth-form provision and age ranges extending to 19.",
+    sources: ["S7", "S8", "S10", "S12"],
+    weight: 5.7,
+    coeff: 0.76,
+    weightWhy: "This supports DfE's broadest interpretation.",
+    coeffWhy: "Factually plausible but weaker against the specific FE-provider wording.",
+    note: "Applicant response: the scheme does not merely ask whether the institution delivered any post-16 education."
+  },
+  {
+    id: "R23",
+    side: "uphold",
+    category: "Role responsibilities",
+    point: "Teaching A2 Physics likely involved planning, delivery, assessment and independent teaching responsibilities similar to FE teaching.",
+    evidence: "Applicant taught 2 hours A2 Physics per week.",
+    sources: ["S1"],
+    weight: 5.8,
+    coeff: 0.72,
+    weightWhy: "This goes to the phrase 'responsibilities of an FE teacher'.",
+    coeffWhy: "The teaching function is plausible, but provider/context issues remain unresolved.",
+    note: "Applicant response: similar teaching activities inside a school do not equal an FE teaching career at an eligible FE provider."
+  },
+  {
+    id: "R24",
+    side: "uphold",
+    category: "Internal policy possibility",
+    point: "DfE could rely on unpublished/internal scheme interpretation if it expressly states that previous post-16 teaching in school sixth forms/UTCs counts.",
+    evidence: "No such internal policy is provided in the supplied facts, but it is a possible decision-maker angle.",
+    sources: ["S1"],
+    weight: 7.0,
+    coeff: 0.30,
+    weightWhy: "If such internal policy exists, it could be influential; without it, this point is speculative.",
+    coeffWhy: "Low because the matrix is based on published guidance and verified facts supplied.",
+    note: "If DfE relies on internal policy, the applicant can ask for the relevant published or disclosable reasoning explaining how it reconciles with 'post-16 only education (FE) provider'."
+  },
+  {
+    id: "R25",
+    side: "uphold",
+    category: "Administrative simplicity",
+    point: "DfE may prefer a simple rule that any previous timetabled post-16 teaching starts the FE/post-16 career clock.",
+    evidence: "This would be an administratively simple approach, but it is not expressly stated in the published guidance.",
+    sources: ["S1"],
+    weight: 3.8,
+    coeff: 0.32,
+    weightWhy: "Administrative simplicity is not a strong legal/eligibility point.",
+    coeffWhy: "Speculative and not directly supported by the published wording.",
+    note: "Applicant response: a simple rule should not override specific published eligibility categories."
+  },
+
+  {
+    id: "G1",
+    side: "gateway",
+    gatewaySide: "uphold",
+    category: "Current eligibility gateway risk",
+    point: "DfE could reject if current direct employment by an eligible FE provider is not verified.",
+    evidence: "FE guidance requires direct employment by an eligible FE provider.",
+    sources: ["S1", "S16"],
+    weight: 9.0,
+    coeff: 0.15,
+    weightWhy: "This would be decisive if not met, but no supplied facts suggest failure.",
+    coeffWhy: "Low default because the applicant states direct employment and BCG appears to be an FE provider.",
+    note: "Gateway risk only. Enable gateway risks if current eligibility is being assessed alongside career-start."
+  },
+  {
+    id: "G2",
+    side: "gateway",
+    gatewaySide: "uphold",
+    category: "Current eligibility gateway risk",
+    point: "DfE could reject if the applicant does not currently satisfy the 50% eligible FE-course test.",
+    evidence: "FE guidance requires at least half of timetabled hours teaching eligible FE courses at level 3 or below.",
+    sources: ["S1"],
+    weight: 9.0,
+    coeff: 0.18,
+    weightWhy: "Current 50% FE-course failure would be a direct rejection ground.",
+    coeffWhy: "Low default because the applicant says he currently teaches Mathematics and meets the requirement.",
+    note: "Gateway risk only. Verify current timetable and eligible course codes."
+  },
+  {
+    id: "G3",
+    side: "gateway",
+    gatewaySide: "uphold",
+    category: "Current eligibility gateway risk",
+    point: "DfE could reject if the applicant does not currently satisfy the 50% 16-to-19 learner/programme test.",
+    evidence: "FE guidance requires at least half of timetabled hours teaching students on 16-to-19 study programmes, T Levels or 16-to-19 apprenticeships.",
+    sources: ["S1"],
+    weight: 9.0,
+    coeff: 0.18,
+    weightWhy: "Current failure would be a direct rejection ground.",
+    coeffWhy: "Low default because the applicant says he meets the substantive current criteria.",
+    note: "Gateway risk only. Verify current learner cohorts."
+  },
+  {
+    id: "G4",
+    side: "gateway",
+    gatewaySide: "uphold",
+    category: "Current eligibility gateway risk",
+    point: "DfE could reject if the qualification requirement is not met.",
+    evidence: "FE guidance requires a teaching qualification, current enrolment, or intention to enrol within 12 months in the specified circumstances.",
+    sources: ["S1"],
+    weight: 7.0,
+    coeff: 0.15,
+    weightWhy: "Important but not the issue described in the rejection.",
+    coeffWhy: "Low default because applicant says qualification requirement is met.",
+    note: "Gateway risk only. Verify certificates/enrolment if challenged."
+  },
+  {
+    id: "G5",
+    side: "gateway",
+    gatewaySide: "uphold",
+    category: "Current eligibility gateway risk",
+    point: "DfE could reject if contract type, expectation to continue employment, disciplinary status or performance status fails.",
+    evidence: "FE guidance includes contract, continuation, disciplinary and performance requirements.",
+    sources: ["S1"],
+    weight: 7.0,
+    coeff: 0.15,
+    weightWhy: "These are mandatory criteria but unrelated to the career-start dispute.",
+    coeffWhy: "Low default because no supplied facts indicate failure.",
+    note: "Gateway risk only. Verify HR record."
+  }
+];
+
+let includeGatewayRisks = false;
+
+function escapeHTML(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function sourceBadges(sourceIds) {
+  return sourceIds.map(id => `<span class="source-ref">${escapeHTML(id)}</span>`).join("");
+}
+
+function rowClass(side) {
+  if (side === "overturn") return "overturn-row";
+  if (side === "uphold") return "uphold-row";
+  return "gateway-row";
+}
+
+function sidePill(row) {
+  if (row.side === "overturn") return '<span class="pill good">Overturn / approve</span>';
+  if (row.side === "uphold") return '<span class="pill bad">Uphold rejection</span>';
+  return includeGatewayRisks
+    ? '<span class="pill warn">Gateway risk counted</span>'
+    : '<span class="pill warn">Gateway risk excluded</span>';
+}
+
+function scoreFor(row) {
+  if (row.side === "gateway" && !includeGatewayRisks) return 0;
+  return Number(row.weight) * Number(row.coeff);
+}
+
+function formatNum(value, decimals = 2) {
+  return Number(value).toFixed(decimals);
+}
+
+function populateCategoryFilter() {
+  const select = document.getElementById("categoryFilter");
+  const categories = Array.from(new Set(rows.map(r => r.category))).sort();
+
+  for (const category of categories) {
+    const opt = document.createElement("option");
+    opt.value = category;
+    opt.textContent = category;
+    select.appendChild(opt);
+  }
+}
+
+function renderSources() {
+  const host = document.getElementById("sourceList");
+  host.innerHTML = sources.map(s => `
+    <div class="source-card">
+      <div><span class="source-ref">${escapeHTML(s.id)}</span> <strong>${escapeHTML(s.name)}</strong></div>
+      <div class="small">${escapeHTML(s.note)}</div>
+      <div><a href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(s.url)}</a></div>
+    </div>
+  `).join("");
+}
+
+function renderRows() {
+  const sideFilter = document.getElementById("sideFilter").value;
+  const categoryFilter = document.getElementById("categoryFilter").value;
+  const q = document.getElementById("searchBox").value.trim().toLowerCase();
+
+  const body = document.getElementById("matrixBody");
+  const filtered = rows.filter(row => {
+    if (sideFilter !== "all" && row.side !== sideFilter) return false;
+    if (categoryFilter !== "all" && row.category !== categoryFilter) return false;
+
+    if (q) {
+      const haystack = [
+        row.id,
+        row.side,
+        row.category,
+        row.point,
+        row.evidence,
+        row.weightWhy,
+        row.coeffWhy,
+        row.note,
+        row.sources.join(" ")
+      ].join(" ").toLowerCase();
+
+      if (!haystack.includes(q)) return false;
+    }
+
+    return true;
+  });
+
+  body.innerHTML = filtered.map(row => {
+    const score = scoreFor(row);
+    const scoreClass = row.side === "overturn" ? "good" : row.side === "uphold" ? "bad" : "warn";
+    const displayScore = row.side === "gateway" && !includeGatewayRisks ? "—" : formatNum(score);
+
+    return `
+      <tr class="${rowClass(row.side)}">
+        <td class="row-id">${escapeHTML(row.id)}</td>
+        <td>${sidePill(row)}</td>
+        <td>${escapeHTML(row.category)}</td>
+        <td><strong>${escapeHTML(row.point)}</strong></td>
+        <td>${escapeHTML(row.evidence)}</td>
+        <td>${sourceBadges(row.sources)}</td>
+        <td>
+          <div class="slider-wrap">
+            <input type="range" min="0" max="10" step="0.1" value="${row.weight}" oninput="updateRow('${row.id}', 'weight', this.value)" />
+            <span class="range-value" id="${row.id}-weight-label">${formatNum(row.weight, 1)}</span>
+          </div>
+        </td>
+        <td>${escapeHTML(row.weightWhy)}</td>
+        <td>
+          <div class="slider-wrap">
+            <input type="range" min="0" max="1" step="0.01" value="${row.coeff}" oninput="updateRow('${row.id}', 'coeff', this.value)" />
+            <span class="range-value" id="${row.id}-coeff-label">${formatNum(row.coeff, 2)}</span>
+          </div>
+        </td>
+        <td>${escapeHTML(row.coeffWhy)}</td>
+        <td class="score-cell ${scoreClass}" id="${row.id}-score">${displayScore}</td>
+        <td>${escapeHTML(row.note)}</td>
+      </tr>
+    `;
+  }).join("");
+
+  updateTotals();
+}
+
+function updateRow(id, field, value) {
+  const row = rows.find(r => r.id === id);
+  if (!row) return;
+
+  row[field] = Number(value);
+
+  const weightLabel = document.getElementById(`${id}-weight-label`);
+  const coeffLabel = document.getElementById(`${id}-coeff-label`);
+  const scoreLabel = document.getElementById(`${id}-score`);
+
+  if (weightLabel) weightLabel.textContent = formatNum(row.weight, 1);
+  if (coeffLabel) coeffLabel.textContent = formatNum(row.coeff, 2);
+
+  if (scoreLabel) {
+    scoreLabel.textContent = row.side === "gateway" && !includeGatewayRisks ? "—" : formatNum(scoreFor(row));
+  }
+
+  updateTotals();
+}
+
+function calculateTotals() {
+  let approve = 0;
+  let reject = 0;
+
+  for (const row of rows) {
+    if (row.side === "overturn") approve += scoreFor(row);
+    if (row.side === "uphold") reject += scoreFor(row);
+
+    if (row.side === "gateway" && includeGatewayRisks) {
+      if (row.gatewaySide === "uphold") reject += scoreFor(row);
+      if (row.gatewaySide === "overturn") approve += scoreFor(row);
+    }
+  }
+
+  const net = approve - reject;
+  const total = approve + reject;
+  const index = total === 0 ? 0 : (net / total) * 100;
+
+  return { approve, reject, net, total, index };
+}
+
+function updateTotals() {
+  const t = calculateTotals();
+
+  document.getElementById("approveScore").textContent = formatNum(t.approve);
+  document.getElementById("rejectScore").textContent = formatNum(t.reject);
+  document.getElementById("netScore").textContent = formatNum(t.net);
+  document.getElementById("netIndex").textContent = `${formatNum(t.index, 1)}%`;
+
+  const approvePct = t.total === 0 ? 50 : Math.max(0, Math.min(100, (t.approve / t.total) * 100));
+  const rejectPct = 100 - approvePct;
+
+  document.getElementById("approveBar").style.width = `${approvePct}%`;
+  document.getElementById("rejectBar").style.width = `${rejectPct}%`;
+
+  const box = document.getElementById("outcomeBox");
+  box.classList.remove("good", "bad", "warn");
+
+  let title = "";
+  let text = "";
+
+  if (t.index >= 25) {
+    box.classList.add("good");
+    title = "Recommended outcome: overturn rejection / approve.";
+    text = "On the verified-facts default, the provider-classification evidence, post-16-only wording, eligible-provider structure, 50% context and confirmed BCG start date outweigh the broad DfE rejection argument. The earlier UTC roles should not be treated as the start of the applicant's FE teaching career.";
+  } else if (t.index >= 10) {
+    box.classList.add("good");
+    title = "Recommended outcome: reopen and likely overturn.";
+    text = "The applicant's case is stronger overall, but a reviewer may still wish to document the employer confirmation and current eligibility before final approval.";
+  } else if (t.index > -10) {
+    box.classList.add("warn");
+    title = "Recommended outcome: borderline / escalate for policy clarification.";
+    text = "The matrix is close. A reviewer should escalate the meaning of 'any post-16 education provider' versus 'post-16 only education (FE) provider' before making a final decision.";
+  } else if (t.index > -25) {
+    box.classList.add("bad");
+    title = "Recommended outcome: rejection arguable under strict DfE interpretation.";
+    text = "The broad 'any post-16 education provider' wording is carrying the result. A reviewer should still provide specific reasons addressing official UTC classification, timetable split, provider list status and the 50% criteria.";
+  } else {
+    box.classList.add("bad");
+    title = "Recommended outcome: uphold rejection.";
+    text = "The adjusted weights strongly favour the DfE interpretation that previous UTC sixth-form teaching counted as FE-career-start teaching before the cut-off.";
+  }
+
+  box.innerHTML = `
+    <p><strong>${escapeHTML(title)}</strong></p>
+    <p>${escapeHTML(text)}</p>
+    <p class="small"><strong>Raw totals:</strong> Overturn ${formatNum(t.approve)} | Uphold ${formatNum(t.reject)} | Net ${formatNum(t.net)} | Net index ${formatNum(t.index, 1)}%</p>
+    <p class="small"><strong>Gateway risks:</strong> ${includeGatewayRisks ? "included in uphold-rejection score" : "excluded from core career-start score"}.</p>
+  `;
+}
+
+function applyPreset(name) {
+  for (const row of rows) {
+    const original = originalRows.find(r => r.id === row.id);
+    row.weight = original.weight;
+    row.coeff = original.coeff;
+  }
+
+  if (name === "notVerified") {
+    for (const row of rows) {
+      if (["O6", "O7", "O11", "O15", "O16", "O17", "O19", "O20", "O25"].includes(row.id)) {
+        row.coeff = Math.max(0, row.coeff - 0.25);
+      }
+
+      if (["R14", "R15", "R16"].includes(row.id)) {
+        row.coeff = Math.min(1, row.coeff + 0.25);
+      }
+    }
+  }
+
+  if (name === "dfeStrict") {
+    for (const row of rows) {
+      if (row.side === "uphold") {
+        row.weight = Math.min(10, row.weight + 0.7);
+        row.coeff = Math.min(1, row.coeff + 0.06);
+      }
+
+      if (row.side === "overturn" && [
+        "50% substantive-role criteria",
+        "Purpose and consistency",
+        "Administrative fairness",
+        "Separate school TRI scheme",
+        "Interpretation balance"
+      ].includes(row.category)) {
+        row.coeff = Math.max(0, row.coeff - 0.10);
+      }
+    }
+  }
+
+  renderRows();
+}
+
+function toggleGatewayRisks() {
+  includeGatewayRisks = !includeGatewayRisks;
+  document.getElementById("gatewayStatus").textContent = includeGatewayRisks
+    ? "Gateway risks currently included in uphold-rejection score."
+    : "Gateway risks currently excluded.";
+  renderRows();
+}
+
+function csvEscape(value) {
+  const s = String(value ?? "");
+  if (/[",\n]/.test(s)) return `"${s.replaceAll('"', '""')}"`;
+  return s;
+}
+
+function downloadBlob(filename, content, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+
+  setTimeout(() => {
+    URL.revokeObjectURL(url);
+    document.body.removeChild(a);
+  }, 0);
+}
+
+function compactRows() {
+  return rows.map(r => ({
+    id: r.id,
+    category: r.category,
+    weight: Number(r.weight).toFixed(1),
+    confidence: Number(r.coeff).toFixed(2),
+    effectiveScore: (r.side === "gateway" && !includeGatewayRisks) ? "0.00" : scoreFor(r).toFixed(2)
+  }));
+}
+
+function downloadCompactCSV() {
+  const headers = ["ID", "Category", "Weight", "Confidence", "Effective score"];
+  const lines = [
+    headers.join(","),
+    ...compactRows().map(r => [
+      r.id,
+      r.category,
+      r.weight,
+      r.confidence,
+      r.effectiveScore
+    ].map(csvEscape).join(","))
+  ];
+
+  downloadBlob("CB9Z6SD5_FE_TRI_weightings.csv", lines.join("\n"), "text/csv;charset=utf-8");
+}
+
+function downloadCompactTXT() {
+  const lines = [];
+  lines.push("FE TRI Appeal Decision Matrix — CB9Z6SD5");
+  lines.push("Compact weighting output");
+  lines.push(`Generated: ${new Date().toISOString()}`);
+  lines.push(`Gateway risks: ${includeGatewayRisks ? "included" : "excluded"}`);
+  lines.push("");
+  lines.push("ID\tCategory\tWeight\tConfidence\tEffective score");
+
+  for (const r of compactRows()) {
+    lines.push(`${r.id}\t${r.category}\t${r.weight}\t${r.confidence}\t${r.effectiveScore}`);
+  }
+
+  downloadBlob("CB9Z6SD5_FE_TRI_weightings.txt", lines.join("\n"), "text/plain;charset=utf-8");
+}
+
+function exportJSON() {
+  const output = document.getElementById("exportOutput");
+  const totals = calculateTotals();
+
+  const payload = {
+    caseReference: "CB9Z6SD5",
+    generatedAt: new Date().toISOString(),
+    gatewayRisksIncluded: includeGatewayRisks,
+    totals,
+    rows: rows.map(r => ({
+      id: r.id,
+      side: r.side,
+      category: r.category,
+      point: r.point,
+      weight: r.weight,
+      confidenceCoefficient: r.coeff,
+      effectiveScore: scoreFor(r),
+      note: r.note,
+      sources: r.sources
+    }))
+  };
+
+  output.style.display = "block";
+  output.value = JSON.stringify(payload, null, 2);
+  output.select();
+}
+
+function exportFullCSV() {
+  const output = document.getElementById("exportOutput");
+
+  const headers = [
+    "caseReference",
+    "id",
+    "side",
+    "category",
+    "point",
+    "weight",
+    "confidenceCoefficient",
+    "effectiveScore",
+    "weightWhy",
+    "coefficientWhy",
+    "note",
+    "sources"
+  ];
+
+  const lines = [
+    headers.join(","),
+    ...rows.map(r => [
+      "CB9Z6SD5",
+      r.id,
+      r.side,
+      r.category,
+      r.point,
+      r.weight,
+      r.coeff,
+      scoreFor(r),
+      r.weightWhy,
+      r.coeffWhy,
+      r.note,
+      r.sources.join("|")
+    ].map(csvEscape).join(","))
+  ];
+
+  output.style.display = "block";
+  output.value = lines.join("\n");
+  output.select();
+}
+
+const originalRows = JSON.parse(JSON.stringify(rows));
+
+populateCategoryFilter();
+renderSources();
+renderRows();
+</script>
+</body>
+</html>
